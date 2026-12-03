@@ -43,7 +43,9 @@ const mail = `mailto:${content.email}?subject=${encodeURIComponent(s("Konsultasi
         <ul>
           <li><a href="https://github.com/DyskLab" target="_blank" rel="noopener">GitHub<span class="dl-sr">{t.newTab}</span></a></li>
           <li><a href={BMC} target="_blank" rel="noopener">Buy Me a Coffee<span class="dl-sr">{t.newTab}</span></a></li>
-          <li><a href={`${home}#layanan`}>{s("Untuk perusahaan", "For companies")}</a></li>
+          <li><a href={href(lang, "/opensource/")}>Open source</a></li>
+          <li><a href={`${home}#layanan`}>{s("Layanan", "Services")}</a></li>
+          <li><a href={href(lang, "/portfolio/")}>{s("Portofolio", "Portfolio")}</a></li>
           <li><a href={href(lang, "/demo/")}>{s("Demo website", "Website demos")}</a></li>
           <li><a href={`${home}#faq`}>FAQ</a></li>
         </ul>

@@ -13,6 +13,7 @@ import Icon from "../components/Icon.astro";
 import content from "../data/content";
 import { demos } from "../data/demos";
 import { waNumber } from "../lib/mask";
+import { siteLinks } from "../lib/nav";
 import { href, pick, ui, type Lang } from "../i18n";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -49,12 +50,7 @@ const items = demos.map((d) => ({
   <div id="top">
     <SiteNav
       lang={lang}
-      links={[
-        { href: `${home}#produk`, label: s("Produk", "Products") },
-        { href: `${home}#layanan`, label: s("Untuk perusahaan", "For companies") },
-        { href: "#demo", label: "Demo" },
-        { href: `${home}#faq`, label: "FAQ" },
-      ]}
+      links={siteLinks(lang)}
       cta={{ href: wa(s("Halo DyskLab, saya ingin konsultasi pembuatan sistem.", "Hello DyskLab, I'd like to talk about a custom system.")), label: s("Konsultasi", "Consult"), external: true }}
       github="https://github.com/DyskLab"
     />

@@ -8,8 +8,9 @@ export interface App {
 }
 export interface Case {
   slug: string; kind: string; client: string; sector: string; title: string;
-  sector_en?: string; title_en?: string;
+  kind_en?: string; sector_en?: string; title_en?: string;
   problem: string; built: string; result: string;
+  problem_en?: string; built_en?: string; result_en?: string;
   draft?: boolean; client_project?: boolean;
   image: string | null; stack: string[]; projectUrl: string; demo?: string;
 }

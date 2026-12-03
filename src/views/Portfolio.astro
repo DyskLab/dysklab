@@ -1,0 +1,190 @@
+---
+/*
+  /portfolio/ (and /en/portfolio/): systems DyskLab has built that are in use, in the shared
+  home look (Site layout, SiteNav, SiteFooter). A hero with a filter by kind, then one wide
+  card per case: screenshot, client and sector, title, problem / what was built / result,
+  stack, and links to the live site and the write-up on fanny.dev. Cases come from
+  content.cases (Indonesian fields plus *_en).
+*/
+import Base from "../layouts/Site.astro";
+import SiteNav from "../components/SiteNav.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import Icon from "../components/Icon.astro";
+import content from "../data/content";
+import { waNumber } from "../lib/mask";
+import { siteLinks } from "../lib/nav";
+import { href, pick, ui, type Lang } from "../i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const s = <T,>(id: T, en: T): T => pick(lang, { id, en });
+const en = lang === "en";
+const wa = (text: string) => `https://wa.me/${waNumber(content.whatsapp)}?text=${encodeURIComponent(text)}`;
+const showDrafts = !import.meta.env.PROD;
+
+const cases = content.cases
+  .filter((c) => !c.draft || showDrafts)
+  .map((c) => ({
+    ...c,
+    kindL: en ? c.kind_en ?? c.kind : c.kind,
+    sectorL: en ? c.sector_en ?? c.sector : c.sector,
+    titleL: en ? c.title_en ?? c.title : c.title,
+    problemL: en ? c.problem_en ?? c.problem : c.problem,
+    builtL: en ? c.built_en ?? c.built : c.built,
+    resultL: en ? c.result_en ?? c.result : c.result,
+    host: c.demo ? new URL(c.demo).host.replace(/^www\./, "") : "",
+  }));
+const kinds = [...new Map(cases.map((c) => [c.kind, c.kindL])).entries()].map(([k, l]) => ({ k, l, n: cases.filter((c) => c.kind === k).length }));
+const slug = (k: string) => k.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const clients = cases.filter((c) => c.client_project).length;
+---
+
+<Base
+  title={s("Portofolio: sistem yang sudah berjalan | DyskLab", "Portfolio: systems already in use | DyskLab")}
+  description={s(
+    `${cases.length} website, aplikasi web, dan aplikasi mobile yang dibangun DyskLab dan sudah dipakai: pendidikan, travel umroh, manufaktur, finansial, HR, dan layanan pelanggan.`,
+    `${cases.length} websites, web apps and mobile apps built by DyskLab and in use: education, umrah travel, manufacturing, finance, HR and customer service.`,
+  )}
+  path={Astro.url.pathname}
+  ogTitle={s("Portofolio DyskLab", "DyskLab portfolio")}
+  ogImage={cases[0]?.image ?? undefined}
+>
+  <div id="top">
+    <SiteNav
+      lang={lang}
+      links={siteLinks(lang)}
+      cta={{ href: wa(s("Halo DyskLab, saya ingin konsultasi pembuatan sistem.", "Hello DyskLab, I'd like to talk about a custom system.")), label: s("Konsultasi", "Consult"), external: true }}
+      github="https://github.com/DyskLab"
+    />
+
+    <main>
+      <section class="hero dl-gridbg">
+        <div class="dl-wrap dl-head-c">
+          <p class="dl-eyebrow"><b>{cases.length}</b> {s("sistem berjalan", "systems in use")} · {clients} {s("klien", "clients")}</p>
+          <h1 class="dl-h1">{s("Sistem yang", "Systems that are")}<br /><span class="dl-hl">{s("sudah dipakai sehari-hari.", "already in daily use.")}</span></h1>
+          <p class="dl-lede">{s(
+            "Website, aplikasi web, dan aplikasi mobile untuk klien maupun produk sendiri. Masing-masing berangkat dari cara kerja penggunanya, bukan dari template.",
+            "Websites, web apps and mobile apps for clients and for our own products. Each one starts from how its users work, not from a template.",
+          )}</p>
+          <div class="filter" role="group" aria-label={s("Saring portofolio", "Filter the portfolio")}>
+            <button type="button" class="is-on" data-filter="all" aria-pressed="true">{s("Semua", "All")} <i>{cases.length}</i></button>
+            {kinds.map((k) => <button type="button" data-filter={slug(k.k)} aria-pressed="false">{k.l} <i>{k.n}</i></button>)}
+          </div>
+        </div>
+      </section>
+
+      <section class="dl-sec dl-sec-tight">
+        <div class="dl-wrap">
+          <ul class="list">
+            {cases.map((c, i) => (
+              <li class:list={["case", "dl-card", "dl-reveal", { flip: i % 2 === 1 }]} data-kind={slug(c.kind)} id={c.slug}>
+                <a class="shot" href={c.demo ?? c.projectUrl} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                  <span class="dl-shot">
+                    <span class="dl-bar"><i></i><i></i><i></i>{c.host && <em>{c.host}</em>}</span>
+                    {c.image && <img src={c.image} width="1200" height="750" alt="" loading={i < 2 ? "eager" : "lazy"} decoding="async" />}
+                  </span>
+                </a>
+                <div class="body">
+                  <p class="k"><span>{c.client}</span>{c.sectorL}</p>
+                  <small class="kind">{c.kindL}</small>
+                  <h2>{c.titleL}</h2>
+                  <dl>
+                    <div><dt>{s("Masalah", "Problem")}</dt><dd>{c.problemL}</dd></div>
+                    <div><dt>{s("Yang dibangun", "What was built")}</dt><dd>{c.builtL}</dd></div>
+                    <div class="res"><dt>{s("Hasil", "Result")}</dt><dd>{c.resultL}</dd></div>
+                  </dl>
+                  <ul class="dl-chips">{c.stack.map((x) => <li>{x}</li>)}</ul>
+                  <div class="links">
+                    {c.demo && <a class="dl-btn dl-btn-primary dl-btn-sm" href={c.demo} target="_blank" rel="noopener">{s("Kunjungi", "Visit")} {c.host}<span class="dl-arr" aria-hidden="true">↗</span><span class="dl-sr">{t.newTab}</span></a>}
+                    <a class="more" href={c.projectUrl} target="_blank" rel="noopener">{s("Studi kasus lengkap", "Full case study")} →<span class="dl-sr">{t.newTab}</span></a>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div class="next">
+            <a class="dl-card next-c" href={href(lang, "/demo/")}>
+              <small>Demo</small>
+              <b>{s("Coba demo website dan aplikasi", "Try website and app demos")}</b>
+              <span>{s("Toko online, booking, klinik, kasir, dan lainnya, bisa langsung diklik.", "Online shops, booking, clinics, point of sale and more, ready to click through.")} →</span>
+            </a>
+            <div class="dl-featured next-c">
+              <small>{s("Proyek berikutnya", "Your project")}</small>
+              <b>{s("Ceritakan sistem yang Anda butuhkan.", "Tell us about the system you need.")}</b>
+              <a class="dl-btn dl-btn-light dl-btn-sm" href={wa(s("Halo DyskLab, saya ingin konsultasi pembuatan sistem.", "Hello DyskLab, I'd like to talk about a custom system."))} target="_blank" rel="noopener">WhatsApp<span class="dl-arr wa" aria-hidden="true"><Icon name="whatsapp" size={17} /></span><span class="dl-sr">{t.newTab}</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <SiteFooter lang={lang} />
+  </div>
+</Base>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  btns.forEach((b) =>
+    b.addEventListener("click", () => {
+      const f = b.dataset.filter;
+      btns.forEach((x) => { x.classList.toggle("is-on", x === b); x.setAttribute("aria-pressed", String(x === b)); });
+      document.querySelectorAll<HTMLElement>(".list > li").forEach((li) => { li.hidden = f !== "all" && li.dataset.kind !== f; });
+    }),
+  );
+</script>
+
+<style>
+  .hero { padding: 88px 0 40px; overflow: hidden; }
+  .filter { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 32px; padding: 6px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); }
+  .filter button { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 0; background: transparent; color: var(--text); font: 600 14px/1 var(--font); cursor: pointer; transition: background 0.2s, color 0.2s; }
+  .filter button i { font-style: normal; font-size: 12px; padding: 2px 7px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--muted); }
+  .filter button:hover { color: var(--ink); }
+  .filter button.is-on { background: var(--accent); color: var(--on-accent); }
+  .filter button.is-on i { background: rgba(255, 255, 255, 0.22); color: inherit; }
+
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+  .list > li[hidden] { display: none; }
+  .case { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center; padding: 22px; border-radius: 26px; scroll-margin-top: 96px; }
+  .case.flip .shot { order: 2; }
+  .shot { display: block; text-decoration: none; }
+  .shot .dl-shot { display: block; }
+  .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform 0.6s ease; }
+  .shot:hover img { transform: scale(1.02); }
+  .dl-bar em { margin-left: 10px; font-style: normal; font-size: 11.5px; color: var(--muted); font-family: var(--mono); }
+  .body { padding: 8px 8px 8px 0; min-width: 0; }
+  .case.flip .body { padding: 8px 0 8px 8px; }
+  .k { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .k span { padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+  .kind { display: block; margin-top: 14px; font: 700 11.5px/1.4 var(--font); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-hi); }
+  .body h2 { margin-top: 6px; font-size: clamp(22px, 2.4vw, 28px); font-weight: 800; line-height: 1.2; }
+  dl { margin: 18px 0 0; display: grid; gap: 12px; }
+  dl div { padding-left: 14px; border-left: 2px solid var(--line-2); }
+  dl .res { border-left-color: var(--accent); }
+  dt { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  dd { margin: 3px 0 0; font-size: 14.5px; line-height: 1.6; }
+  .res dd { color: var(--ink); }
+  .body .dl-chips { margin-top: 18px; }
+  .body .dl-chips li { font-size: 12.5px; padding: 4px 11px; }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 22px; }
+  .more { font-size: 14px; font-weight: 600; color: var(--text); text-decoration: none; }
+  .more:hover { color: var(--ink); }
+
+  .next { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .next-c { display: flex; flex-direction: column; gap: 10px; padding: 30px 32px; border-radius: 24px; text-decoration: none; }
+  a.next-c:hover { border-color: var(--accent-line); }
+  .next-c small { font: 700 12px/1.4 var(--font); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-hi); }
+  .dl-featured small { color: rgba(255, 255, 255, 0.75); }
+  .next-c b { color: var(--ink); font-size: 22px; line-height: 1.25; }
+  .dl-featured b { color: #fff; }
+  .next-c span { color: var(--text); font-size: 15px; }
+  .next-c .dl-btn { align-self: flex-start; margin-top: 8px; }
+  .next-c .wa { background: #16a34a; color: #fff; }
+
+  @media (max-width: 960px) {
+    .case { grid-template-columns: 1fr; gap: 20px; padding: 16px; }
+    .case.flip .shot { order: 0; }
+    .body, .case.flip .body { padding: 4px 6px 8px; }
+    .next { grid-template-columns: 1fr; }
+  }
+</style>
