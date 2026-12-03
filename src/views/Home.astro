@@ -232,11 +232,14 @@ const groups = content.service_groups.map((g, gi) => ({
 const caseEn: Record<string, { sector: string; title: string }> = {
   easytradegroup: { sector: "Finance and trading", title: "Bilingual website and trading education portal on a custom CMS" },
   "umrah-travel-partner-system": { sector: "Umrah and Hajj travel", title: "Pilgrim payments and an agent network in one system" },
+  "lkp-big-dream": { sector: "Education and courses", title: "A course website with online exams and QR-verified certificates" },
+  "mortar-ramaindo": { sector: "Building materials", title: "Company website and a distributor sales management app" },
   karirku: { sector: "HR and attendance", title: "Selfie-and-location attendance through to payslips" },
+  dogamotion: { sector: "Motion design and site builder", title: "Images into animations, then a landing page, in the browser" },
   "chat-app-multiapps": { sector: "Customer service", title: "Every customer chat in one dashboard" },
   "kos-management-app": { sector: "Property", title: "Running several boarding houses from one dashboard" },
 };
-const cases = content.cases.filter((c) => !c.draft || showDrafts).slice(0, 6).map((c) => ({
+const cases = content.cases.filter((c) => !c.draft || showDrafts).map((c) => ({
   ...c,
   sectorL: lang === "id" ? c.sector : caseEn[c.slug]?.sector ?? c.sector_en ?? c.sector,
   titleL: lang === "id" ? c.title : caseEn[c.slug]?.title ?? c.title_en ?? c.title,

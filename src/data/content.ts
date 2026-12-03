@@ -320,6 +320,46 @@ const content: Content =
       "demo": "https://www.prayogilintaspersada.com/"
     },
     {
+      "slug": "lkp-big-dream",
+      "kind": "Project klien",
+      "client_project": true,
+      "client": "LKP Big Dream",
+      "sector": "Pendidikan dan kursus",
+      "title": "Website kursus dengan ujian online dan sertifikat ber-QR",
+      "problem": "Kursus bahasa Inggris ini butuh website profesional untuk program dan pendaftaran, serta cara menjalankan tes dan ujian online dengan sertifikat yang bisa dipercaya orang tua dan sekolah.",
+      "built": "Website dua bahasa dengan CMS, akun peserta, pembayaran sertifikat, tes dan ujian online bergaya TOEFL dengan skor otomatis, pengamanan ujian (layar penuh, kamera, laporan insiden), dan modul sertifikat dengan cetak PDF dan cek QR.",
+      "result": "Staf memperbarui isi website sendiri, ujian berjalan online, dan sertifikat cetak kini bisa diverifikasi siapa saja lewat QR.",
+      "image": "/images/cases/lkp-big-dream.jpg",
+      "stack": [
+        "Laravel",
+        "PHP",
+        "Livewire",
+        "Alpine.js"
+      ],
+      "projectUrl": "https://www.fanny.dev/projects/lkp-big-dream/",
+      "demo": "https://lkpbigdream.com"
+    },
+    {
+      "slug": "mortar-ramaindo",
+      "kind": "Project klien",
+      "client_project": true,
+      "client": "PT Rama Mortar Indonesia",
+      "sector": "Manufaktur bahan bangunan",
+      "title": "Website perusahaan dan aplikasi manajemen penjualan distributor",
+      "problem": "Target, realisasi, dan program cashback distributor tersebar di banyak spreadsheet, sistem lama tidak lagi sesuai cara kerja perusahaan, dan brand butuh website yang muncul di pencarian lokal.",
+      "built": "Website dua bahasa dengan CMS, plus aplikasi internal untuk target dan realisasi per distributor, gudang, dan produk, program cashback, anggaran promo, dokumen dengan template dan PDF, laporan Excel, dan portal sales tanpa login di HP.",
+      "result": "Tim marketing merencanakan dan memantau kinerja distributor di satu tempat, tanpa menyusun ulang laporan dari banyak file Excel.",
+      "image": "/images/cases/mortar-ramaindo.jpg",
+      "stack": [
+        "Laravel",
+        "PHP",
+        "Livewire",
+        "Alpine.js"
+      ],
+      "projectUrl": "https://www.fanny.dev/projects/mortar-ramaindo/",
+      "demo": "https://mortarramaindo.id"
+    },
+    {
       "slug": "karirku",
       "kind": "Produk sendiri",
       "client": "Karirku",
@@ -337,6 +377,25 @@ const content: Content =
       ],
       "projectUrl": "https://www.fanny.dev/projects/karirku/",
       "demo": "https://www.karirku.com/"
+    },
+    {
+      "slug": "dogamotion",
+      "kind": "Produk sendiri",
+      "client": "Dogamotion",
+      "sector": "Desain motion dan website builder",
+      "title": "Gambar jadi animasi, lalu jadi landing page, di browser",
+      "problem": "Membuat visual beranimasi biasanya butuh software desktop seperti After Effects, lalu hasilnya masih harus dipasang ke website builder lain.",
+      "built": "Editor motion dengan sekitar 150 template animasi, keyframe, ekspor video lewat WebCodecs dan komponen React atau Vue, plus web builder drag-and-drop ala Elementor dengan template, styling per perangkat, publish ke link publik, dan ekspor situs statis.",
+      "result": "Sudah berjalan di dogamotion.com dengan paket Free dan Pro. Pengguna bisa dari animasi sampai landing page yang terbit tanpa pindah aplikasi.",
+      "image": "/images/cases/dogamotion.jpg",
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Supabase"
+      ],
+      "projectUrl": "https://www.fanny.dev/projects/dogamotion/",
+      "demo": "https://dogamotion.com"
     },
     {
       "slug": "chat-app-multiapps",
