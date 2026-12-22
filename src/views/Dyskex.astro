@@ -1,0 +1,59 @@
+---
+/* Dyskex product page: AI autocomplete for VS Code. Shown, not distributed (no public repo). The usage screenshot is the real panel with sample data. */
+import AppPage from "../components/AppPage.astro";
+import { pick, type Lang } from "../i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = <T,>(id: T, en: T): T => pick(lang, { id, en });
+const backends: [string, string][] = [
+  ["9router", s("Saran saat mengetik. Berlaku juga untuk server yang kompatibel dengan OpenAI, seperti Ollama dan LM Studio.", "Suggestions while typing. Also covers OpenAI-compatible servers such as Ollama and LM Studio.")],
+  ["Anthropic API", s("Saran saat mengetik, memakai API key Anda.", "Suggestions while typing, using your API key.")],
+  ["Claude Code", s("Saran lewat Alt+\\, Edit, dan Explain, memakai login di CLI resmi.", "Alt+\\ suggestions, Edit and Explain, through your login in the official CLI.")],
+  ["OpenCode", s("Saran lewat Alt+\\, Edit, dan Explain, selama opencode serve berjalan.", "Alt+\\ suggestions, Edit and Explain, while opencode serve is running.")],
+];
+---
+<AppPage
+  lang={lang}
+  slug="dyskex"
+  name="Dyskex"
+  icon="/images/apps/dyskex.svg"
+  accent="#f2a900"
+  accentHi="#ffc53d"
+  title={s("Dyskex: autocomplete AI untuk VS Code | DyskLab", "Dyskex: AI autocomplete for VS Code | DyskLab")}
+  description={s(
+    "Dyskex adalah autocomplete AI untuk VS Code yang menemukan sendiri 9router, Anthropic API, Claude Code, atau OpenCode, memilih model per tugas, dan memantau pemakaian token.",
+    "Dyskex is AI autocomplete for VS Code that finds 9router, the Anthropic API, Claude Code or OpenCode on its own, picks a model per task and tracks token usage.",
+  )}
+  badge={s("Ekstensi VS Code", "VS Code extension")}
+  h1={s(["Autocomplete AI,", "tanpa memilih model."], ["AI autocomplete,", "no model to pick."])}
+  lede={s(
+    "Dyskex menemukan backend AI yang sudah ada di komputer Anda, lalu memilih model untuk tiap tugas: yang cepat saat mengetik, yang lebih kuat untuk mengubah dan menjelaskan kode.",
+    "Dyskex finds the AI backends already on your computer and chooses a model for each task: a fast one while you type, a stronger one to edit and explain code.",
+  )}
+  chips={["VS Code 1.90+", "JavaScript", s("Tanpa dependensi", "No dependencies")]}
+  note={s("Dyskex dipakai sendiri dan belum dirilis. Angka di gambar adalah data contoh.", "Dyskex is used in-house and not released yet. The numbers in the picture are sample data.")}
+  shot={{ src: "/images/products/dyskex/token-usage.jpg", alt: s("Panel Token Usage Dyskex: anggaran harian dan bulanan, token per hari, dan rincian per model", "The Dyskex Token Usage panel: daily and monthly budgets, tokens per day and a breakdown by model"), width: 1360, height: 860 }}
+  demo={{
+    kick: "Backend",
+    h2: s("Memakai yang sudah Anda punya.", "Uses what you already have."),
+    sub: s("Backend dicek saat VS Code dibuka, tiap 60 detik, dan saat pengaturan berubah. Kalau satu gagal, Dyskex pindah ke kandidat berikutnya.", "Backends are checked at startup, every 60 seconds and when settings change. If one fails, Dyskex moves to the next candidate."),
+  }}
+  features={[
+    { t: s("Saran saat mengetik", "Suggestions as you type"), d: s("Muncul sebagai teks samar. Tekan Tab untuk menerima, atau Alt+\\ untuk memintanya.", "They appear as ghost text. Press Tab to accept, or Alt+\\ to ask for one.") },
+    { t: s("Ubah kode terpilih", "Edit a selection"), d: s("Pilih kode, klik kanan, lalu tulis perubahan yang diinginkan.", "Select code, right-click, then describe the change.") },
+    { t: s("Jelaskan kode", "Explain code"), d: s("Penjelasan terbuka di samping editor, dalam bahasa yang Anda tentukan.", "The explanation opens beside the editor, in the language you set.") },
+    { t: s("Pantau token", "Token tracking"), d: s("Total per hari, per model, dan per fitur, plus persentase saran yang diterima.", "Totals per day, model and feature, plus the share of suggestions you accepted.") },
+    { t: s("Anggaran token", "Token budgets"), d: s("Batas harian dan bulanan dengan peringatan di 80%. Saat habis, saran otomatis bisa dijeda.", "Daily and monthly limits with a warning at 80%. When they run out, automatic suggestions can pause.") },
+    { t: s("Model mengikuti latency", "Latency-aware routing"), d: s("Di 9router, urutan model disesuaikan dengan kecepatan yang benar-benar terukur.", "With 9router, models are re-ranked by the speed Dyskex actually measures.") },
+  ]}
+  more={{
+    h2: s("Kunci dan kode Anda.", "Your keys and your code."),
+    items: [
+      s("API key disimpan di SecretStorage VS Code, bukan di file pengaturan.", "API keys are kept in VS Code's SecretStorage, never in settings files."),
+      s("Riwayat token disimpan di komputer Anda selama 90 hari dan bisa dihapus kapan saja.", "Token history stays on your computer for 90 days, and you can clear it at any time."),
+      s("Potongan kode di sekitar kursor dikirim ke backend yang dipakai. Dengan model lokal seperti Ollama, kode tetap di komputer Anda.", "Code around the cursor is sent to the backend in use. With a local model such as Ollama, it stays on your computer."),
+    ],
+  }}
+>
+  <dl>{backends.map(([n, d]) => <div><dt>{n}</dt><dd>{d}</dd></div>)}</dl>
+</AppPage>

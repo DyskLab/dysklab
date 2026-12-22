@@ -1,0 +1,61 @@
+---
+/* DyskRecord product page: multi-track voice recorder. Shown, not distributed (private repo). */
+import AppPage from "../components/AppPage.astro";
+import { pick, type Lang } from "../i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = <T,>(id: T, en: T): T => pick(lang, { id, en });
+const keys: [string, string][] = [
+  [s("Rekam / berhenti", "Record / stop"), "R"],
+  [s("Putar / jeda", "Play / pause"), "Enter"],
+  [s("Potong klip di kursor", "Split clip at cursor"), "⌘ K"],
+  [s("Gabungkan klip", "Merge clips"), "⌘ J"],
+  [s("Sisakan yang dipilih", "Trim to selection"), "⌘ T"],
+  [s("Ekspor audio", "Export audio"), "⌘ E"],
+];
+---
+<AppPage
+  lang={lang}
+  slug="dyskrecord"
+  name="DyskRecord"
+  icon="/images/apps/dyskrecord.png"
+  accent="#ef4b4b"
+  accentHi="#ff7b7b"
+  title={s("DyskRecord: perekam suara multi-track untuk Mac | DyskLab", "DyskRecord: a multi-track voice recorder for the Mac | DyskLab")}
+  description={s(
+    "DyskRecord adalah perekam suara multi-track ala Audacity yang ditulis dengan Rust: push-to-talk, klip, penghilang noise, perata volume, dan ekspor ke banyak format audio.",
+    "DyskRecord is a multi-track voice recorder in the spirit of Audacity, written in Rust: push-to-talk, clips, noise removal, volume levelling and export to many audio formats.",
+  )}
+  badge={s("Aplikasi Mac · Rust", "Mac app · Rust")}
+  h1={s(["Rekam suara,", "rapikan di tempat."], ["Record your voice,", "clean it up in place."])}
+  lede={s(
+    "Perekam multi-track ala Audacity dengan alat yang dibutuhkan untuk narasi, podcast, dan catatan suara. Setiap rekaman jadi klip sendiri yang bebas dipotong, digabung, dan dipindah.",
+    "A multi-track recorder in the spirit of Audacity, with the tools you need for narration, podcasts and voice notes. Every take becomes its own clip to split, merge and move.",
+  )}
+  chips={["Rust", "egui", "cpal", "WAV · FLAC · MP3 · OGG"]}
+  note={s("DyskRecord dipakai sendiri dan belum dirilis untuk umum.", "DyskRecord is used in-house and not publicly released yet.")}
+  shot={{ src: "/images/products/dyskrecord/editor.jpg", alt: s("DyskRecord dengan tiga track, klip rekaman, dan panel efek", "DyskRecord with three tracks, recorded clips and the effects panel"), width: 1408, height: 836 }}
+  demo={{
+    kick: s("Pintasan", "Shortcuts"),
+    h2: s("Tahan satu tombol untuk merekam.", "Hold one key to record."),
+    sub: s("Dengan push-to-talk, setiap kali tombol ditahan jadi satu klip baru. Semua pintasan bisa diganti di Settings › Edit shortcuts.", "With push-to-talk, each hold becomes a new clip. Every shortcut can be changed in Settings › Edit shortcuts."),
+  }}
+  features={[
+    { t: s("Hapus noise", "Noise removal"), d: s("Profil noise diambil dari bagian paling senyap di rekaman Anda.", "The noise profile comes from the quietest parts of your own recording.") },
+    { t: s("Buang jeda kosong", "Dead-air removal"), d: s("Potong bagian diam yang terlalu panjang, dengan ambang dan jeda yang bisa diatur.", "Cut long silences, with an adjustable threshold and gap.") },
+    { t: s("Ratakan volume", "Level out"), d: s("Bagian pelan dinaikkan, bagian keras diturunkan. Ada juga normalize dan gain.", "Quiet parts go up and loud parts come down. Normalize and gain are there too.") },
+    { t: s("Suara lebih berat", "Deep voice"), d: s("Atur pitch, bass, dan treble setelah merekam, atau bass dan treble secara langsung.", "Shape pitch, bass and treble after recording, or bass and treble live.") },
+    { t: s("Kontrol input", "Input control"), d: s("Pilih perangkat, mono atau stereo, sample rate, gain, dan batas frekuensi, sambil mendengarkan langsung.", "Choose the device, mono or stereo, sample rate, gain and frequency range, with live monitoring.") },
+    { t: s("Impor hampir semua format", "Imports almost anything"), d: s("WAV, MP3, FLAC, OGG, M4A, AIFF, sampai audio dari MKV dan WebM.", "WAV, MP3, FLAC, OGG, M4A, AIFF, and even audio from MKV and WebM.") },
+  ]}
+  more={{
+    h2: s("Hal yang perlu diketahui.", "Good to know."),
+    items: [
+      s("Ekspor WAV, FLAC, MP3, OGG Vorbis, dan AIFF sudah bawaan. M4A, AAC, Opus, dan lainnya memakai ffmpeg kalau terpasang.", "WAV, FLAC, MP3, OGG Vorbis and AIFF export is built in. M4A, AAC, Opus and others use ffmpeg when it is installed."),
+      s("macOS akan meminta izin mikrofon saat pertama dipakai.", "macOS asks for microphone access the first time."),
+      s("Push-to-talk saat jendela lain aktif butuh izin Accessibility. Tanpa izin itu, tombolnya tetap bekerja di jendela DyskRecord.", "Push-to-talk while another window is active needs Accessibility permission. Without it, the key still works inside DyskRecord."),
+    ],
+  }}
+>
+  <dl>{keys.map(([t, k]) => <div><dt><kbd>{k}</kbd></dt><dd>{t}</dd></div>)}</dl>
+</AppPage>

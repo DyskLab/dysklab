@@ -276,6 +276,50 @@ const content: Content =
         "ScreenCaptureKit"
       ],
       "repo": "https://github.com/DyskLab/dyskshot"
+    },
+    {
+      "slug": "dyskrar",
+      "page": "/produk/dyskrar/",
+      "name": "DyskRar",
+      "kind": "Pengarsip file",
+      "kind_en": "File archiver",
+      "platform": "macOS, CLI",
+      "icon": "/images/apps/dyskrar.png",
+      "text": "Pengarsip file sederhana ala WinRAR: buat, buka, ekstrak, dan uji ZIP, 7z, dan TAR, serta ekstrak RAR, lewat jendela atau terminal.",
+      "stack": [
+        "Rust",
+        "egui"
+      ],
+      "repo": "https://github.com/DyskLab/dyskrar"
+    },
+    {
+      "slug": "dyskrecord",
+      "page": "/produk/dyskrecord/",
+      "name": "DyskRecord",
+      "kind": "Perekam suara",
+      "kind_en": "Voice recorder",
+      "platform": "macOS",
+      "icon": "/images/apps/dyskrecord.png",
+      "text": "Perekam suara multi-track ala Audacity: push-to-talk, klip yang bisa dipotong dan digabung, penghilang noise, dan ekspor ke banyak format.",
+      "stack": [
+        "Rust",
+        "egui",
+        "cpal"
+      ]
+    },
+    {
+      "slug": "dyskex",
+      "page": "/produk/dyskex/",
+      "name": "Dyskex",
+      "kind": "Autocomplete AI",
+      "kind_en": "AI autocomplete",
+      "platform": "VS Code",
+      "icon": "/images/apps/dyskex.svg",
+      "text": "Autocomplete AI untuk VS Code yang menemukan sendiri backend AI di komputer Anda, memilih model per tugas, dan memantau pemakaian token.",
+      "stack": [
+        "JavaScript",
+        "VS Code API"
+      ]
     }
   ],
   "cases": [
@@ -382,6 +426,78 @@ const content: Content =
       ],
       "projectUrl": "https://www.fanny.dev/projects/mortar-ramaindo/",
       "demo": "https://mortarramaindo.id"
+    },
+    {
+      "slug": "konveksi-ppcq",
+      "kind": "Project klien",
+      "kind_en": "Client project",
+      "client_project": true,
+      "client": "Konveksi PPCQ",
+      "sector": "Konveksi dan seragam",
+      "sector_en": "Apparel and uniforms",
+      "title": "Website konveksi dua bahasa untuk pesanan lembaga",
+      "title_en": "A bilingual apparel website for institutional orders",
+      "problem": "Usaha konveksi Pesantren Cahaya Quran ini melayani pesantren, sekolah, yayasan, dan komunitas, sehingga butuh website yang menjelaskan produk, proses produksi, dan cara memesan.",
+      "problem_en": "This apparel business of Pesantren Cahaya Quran serves Islamic boarding schools, schools, foundations and communities, and needed a site that explains its products, production process and how to order.",
+      "built": "Website Indonesia dan Inggris dengan halaman produk, proses produksi, portofolio, kemitraan, dan pertanyaan umum, blog artikel, serta tombol konsultasi WhatsApp. Semua dikelola lewat CMS.",
+      "built_en": "An Indonesian and English site with product, production process, portfolio, partnership and FAQ pages, an article blog, and WhatsApp consultation buttons, all managed in a CMS.",
+      "result": "Sudah online di konveksippcq.com. Calon pemesan bisa melihat produk dan alur produksi, lalu langsung berkonsultasi.",
+      "result_en": "Live at konveksippcq.com. Buyers can look through the products and production steps, then start a consultation right away.",
+      "image": "/images/cases/konveksi-ppcq.jpg",
+      "stack": [
+        "Laravel",
+        "PHP",
+        "Blade"
+      ],
+      "demo": "https://www.konveksippcq.com/"
+    },
+    {
+      "slug": "brata-news",
+      "kind": "Project klien",
+      "kind_en": "Client project",
+      "client_project": true,
+      "client": "Brata News",
+      "sector": "Media dan berita",
+      "sector_en": "News media",
+      "title": "Portal berita yang pindah dari WordPress ke CMS sendiri",
+      "title_en": "A news portal moved from WordPress to its own CMS",
+      "problem": "Portal berita ini perlu pindah dari WordPress tanpa kehilangan arsip artikel dan tanpa memutus tautan lama yang sudah beredar.",
+      "problem_en": "This news portal had to leave WordPress without losing its article archive or breaking links already in circulation.",
+      "built": "Impor artikel dari WordPress, pengalihan 301 dari alamat lama, enam pilihan tema portal, pengaturan slot iklan tanpa mengubah kode, dan sitemap khusus berita.",
+      "built_en": "An article import from WordPress, 301 redirects from the old addresses, six portal themes, ad slots managed without touching code, and a dedicated news sitemap.",
+      "result": "Sudah online di bratanews.com dengan arsip berita per kategori. Redaksi mengelola artikel, tema, dan iklan dari satu panel admin.",
+      "result_en": "Live at bratanews.com with its archive sorted by category. The newsroom manages articles, themes and ads from one admin panel.",
+      "image": "/images/cases/brata-news.jpg",
+      "stack": [
+        "Laravel",
+        "PHP",
+        "Blade"
+      ],
+      "demo": "https://www.bratanews.com/"
+    },
+    {
+      "slug": "mi-tarbiyatul-athfal",
+      "kind": "Project klien",
+      "kind_en": "Client project",
+      "client_project": true,
+      "client": "MI Tarbiyatul Athfal",
+      "sector": "Sekolah dan madrasah",
+      "sector_en": "Schools",
+      "title": "Website madrasah dengan berita, galeri, dan info PPDB",
+      "title_en": "A school website with news, a gallery and admissions",
+      "problem": "Madrasah ibtidaiyah di Drajat, Paciran ini butuh satu tempat resmi untuk profil sekolah, kegiatan siswa, pengumuman, dan informasi penerimaan siswa baru.",
+      "problem_en": "This Islamic primary school in Drajat, Paciran needed one official place for its profile, student activities, announcements and admissions information.",
+      "built": "Website dengan halaman profil, berita, galeri, pengumuman, dan PPDB (alur, berkas, dan tanya jawab), dari lebih dari 20 blok khusus sekolah yang bisa disusun ulang di CMS.",
+      "built_en": "A site with profile, news, gallery, announcement and admissions pages (steps, documents and FAQ), made from more than 20 school-specific blocks that can be rearranged in the CMS.",
+      "result": "Sudah online di taat-drajat.sch.id. Orang tua bisa membaca syarat dan langkah pendaftaran, lalu menghubungi sekolah lewat WhatsApp.",
+      "result_en": "Live at taat-drajat.sch.id. Parents can read the requirements and steps to enrol, then reach the school on WhatsApp.",
+      "image": "/images/cases/mi-tarbiyatul-athfal.jpg",
+      "stack": [
+        "Laravel",
+        "PHP",
+        "Blade"
+      ],
+      "demo": "https://www.taat-drajat.sch.id/"
     },
     {
       "slug": "karirku",

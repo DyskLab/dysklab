@@ -1,0 +1,162 @@
+---
+/*
+  Page shell for the smaller apps (DyskRar, DyskRecord, Dyskex): dark hero with the real
+  screenshot, one section of the page's own (the default slot, titled by `demo`), a feature
+  grid and closing notes. Each view passes its copy and accent colour. Without `repo` the
+  app is shown but not distributed, and `note` says so.
+*/
+import Base from "../layouts/Base.astro";
+import ProductBar from "./ProductBar.astro";
+import ProductFooter from "./ProductFooter.astro";
+import { pick, ui, type Lang } from "../i18n";
+interface Props {
+  lang: Lang; slug: string; name: string; icon: string; accent: string; accentHi: string; repo?: string;
+  title: string; description: string; badge: string; h1: [string, string]; lede: string; chips: string[]; note: string;
+  shot: { src: string; alt: string; width: number; height: number };
+  demo: { kick: string; h2: string; sub: string };
+  features: { t: string; d: string }[];
+  more: { h2: string; items: string[] };
+}
+const { lang, slug, name, icon, accent, accentHi, repo, title, description, badge, h1, lede, chips, note, shot, demo, features, more } = Astro.props;
+const s = <T,>(id: T, en: T): T => pick(lang, { id, en });
+---
+
+<Base
+  title={title}
+  description={description}
+  path={Astro.url.pathname}
+  ogImage={shot.src}
+  ogTitle={name}
+  fonts="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+  theme="dark"
+  themeColor="#141518"
+>
+  <div class="ap" id="top" style={`--ac:${accent};--ac2:${accentHi}`}>
+    <ProductBar
+      lang={lang}
+      name={name}
+      repo={repo}
+      icon={icon}
+      links={[
+        { href: "#cara", label: demo.kick },
+        { href: "#fitur", label: s("Fitur", "Features") },
+        { href: "#catatan", label: s("Catatan", "Notes") },
+      ]}
+      cta={repo ? { href: `https://github.com/${repo}`, label: s("Lihat di GitHub", "View on GitHub"), external: true } : { href: "#fitur", label: s("Lihat fitur", "See the features") }}
+    />
+    <main>
+      <header class="hero">
+        <div class="wrap">
+          <p class="badge">{badge}</p>
+          <h1>{h1[0]} <span>{h1[1]}</span></h1>
+          <p class="lede">{lede}</p>
+          <ul class="chips">{chips.map((c) => <li>{c}</li>)}</ul>
+          {repo && <a class="btn" href={`https://github.com/${repo}`} target="_blank" rel="noopener">{s("Kode di GitHub", "Code on GitHub")} ↗<span class="sr">{ui[lang].newTab}</span></a>}
+          <p class="note">{note}</p>
+          <div class="win">
+            <div class="win-h" aria-hidden="true"><i></i><i></i><i></i><span>{name}</span></div>
+            <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} decoding="async" />
+          </div>
+        </div>
+      </header>
+
+      <section id="cara" class="sec sec-alt">
+        <div class="wrap two">
+          <div>
+            <p class="kick">{demo.kick}</p>
+            <h2>{demo.h2}</h2>
+            <p class="sub">{demo.sub}</p>
+          </div>
+          <div class="demo dl-reveal"><slot /></div>
+        </div>
+      </section>
+
+      <section id="fitur" class="sec">
+        <div class="wrap">
+          <p class="kick">{s("Fitur", "Features")}</p>
+          <ul class="feat">{features.map((f) => <li class="dl-reveal"><h3>{f.t}</h3><p>{f.d}</p></li>)}</ul>
+        </div>
+      </section>
+
+      <section id="catatan" class="sec sec-alt">
+        <div class="wrap two">
+          <div>
+            <p class="kick">{s("Catatan", "Notes")}</p>
+            <h2>{more.h2}</h2>
+          </div>
+          <ul class="ticks">{more.items.map((x) => <li>{x}</li>)}</ul>
+        </div>
+      </section>
+    </main>
+    <ProductFooter lang={lang} current={slug} license={repo ? undefined : s("Belum dirilis", "Not released yet")} />
+  </div>
+  <script src="../scripts/reveal.js"></script>
+</Base>
+
+<style>
+  :global(body) { margin: 0; background: #141518; }
+  .ap {
+    --bg: #141518; --bg2: #1b1d21; --card: #22252a; --line: #31353c; --ink: #f3f4f6; --muted: #a4a9b3; --mono: "JetBrains Mono", ui-monospace, monospace;
+    --pb-bg: rgba(20, 21, 24, 0.9); --pb-fg: var(--ink); --pb-muted: var(--muted); --pb-line: var(--line); --pb-hover: #272a30;
+    --pb-btn-bg: var(--ink); --pb-btn-fg: #141518; --pb-radius: 9px; --pb-font: "Inter", -apple-system, sans-serif;
+    --pf-line: var(--line); --pf-muted: var(--muted); --pf-fg: var(--ink); --pf-card: var(--bg2); --pf-hover: var(--ac); --pf-radius: 12px; --pf-font: "Inter", -apple-system, sans-serif;
+    background: var(--bg); color: var(--ink); font: 400 16px/1.6 "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; overflow-x: hidden;
+  }
+  .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+  h1, h2, h3 { margin: 0; letter-spacing: -0.025em; line-height: 1.1; }
+  .hero { padding: 72px 0 88px; text-align: center; background: radial-gradient(800px 420px at 50% 0, color-mix(in srgb, var(--ac) 20%, transparent), transparent 70%); }
+  .badge { display: inline-block; margin: 0; padding: 4px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg2); font-size: 13.5px; color: var(--ac2); font-weight: 600; }
+  h1 { max-width: 820px; margin: 20px auto 0; font-size: clamp(38px, 6vw, 68px); font-weight: 800; }
+  h1 span { display: block; color: var(--ac2); }
+  .lede { max-width: 660px; margin: 20px auto 0; font-size: 18px; color: var(--muted); }
+  .chips { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .chips li { padding: 3px 11px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg2); font-size: 13.5px; }
+  .btn { display: inline-block; margin-top: 26px; padding: 12px 22px; border-radius: 10px; background: var(--ink); color: #141518; font-weight: 700; text-decoration: none; }
+  .btn:hover { background: #fff; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .note { margin: 16px auto 0; max-width: 600px; font-size: 14px; color: var(--muted); }
+  .win { margin-top: 44px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--bg2); box-shadow: 0 40px 90px -40px #000; }
+  .win-h { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+  .win-h i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+  .win-h i:nth-child(2) { background: #febc2e; } .win-h i:nth-child(3) { background: #28c840; }
+  .win-h span { flex: 1; margin-right: 47px; }
+  .win img { display: block; width: 100%; height: auto; }
+
+  .sec { padding: 88px 0; }
+  .sec-alt { background: var(--bg2); border-block: 1px solid var(--line); }
+  .two { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center; }
+  .two > * { min-width: 0; }
+  .kick { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--ac2); }
+  h2 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 800; }
+  .sub { margin: 16px 0 0; color: var(--muted); font-size: 17px; }
+  .feat { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .feat li { padding: 24px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg2); }
+  .feat h3 { font-size: 18px; }
+  .feat p { margin: 10px 0 0; font-size: 15px; color: var(--muted); }
+  .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .ticks li { position: relative; padding: 14px 16px 14px 42px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); font-size: 15.5px; }
+  .ticks li::before { content: ""; position: absolute; left: 18px; top: 22px; width: 9px; height: 9px; border-radius: 50%; background: var(--ac); }
+
+  /* Slotted demos: a terminal or a table */
+  .demo :global(pre) { margin: 0; padding: 20px 22px; border-radius: 14px; border: 1px solid var(--line); background: #0d0e10; overflow-x: auto; font: 400 13.5px/1.85 var(--mono); color: #e5e7eb; }
+  .demo :global(pre b) { color: var(--ac2); font-weight: 600; }
+  .demo :global(pre i) { font-style: normal; color: #868c97; }
+  .demo :global(.ghost) { color: #7d838f; }
+  .demo :global(dl) { margin: 0; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); overflow: hidden; }
+  .demo :global(dl div) { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 15px 18px; }
+  .demo :global(dl div + div) { border-top: 1px solid var(--line); }
+  .demo :global(dt) { font-weight: 600; }
+  .demo :global(dd) { margin: 0; color: var(--muted); font-size: 15px; }
+  .demo :global(kbd) { padding: 2px 8px; border-radius: 6px; border: 1px solid #4a4f59; border-bottom-width: 3px; background: #2c3037; font: 600 13px/1.4 "Inter", sans-serif; }
+
+  .dl-reveal { transition: opacity 0.5s ease, transform 0.5s ease; }
+  :global(.dl-motion) .dl-reveal { opacity: 0; transform: translateY(14px); }
+  :global(.dl-motion) .dl-reveal:global(.is-in) { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; gap: 32px; } .feat { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) {
+    .hero { padding: 48px 0 56px; } .sec { padding: 60px 0; }
+    .feat { grid-template-columns: 1fr; }
+    .demo :global(dl div) { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>

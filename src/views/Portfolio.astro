@@ -42,8 +42,8 @@ const clients = cases.filter((c) => c.client_project).length;
 <Base
   title={s("Portofolio: sistem yang sudah berjalan | DyskLab", "Portfolio: systems already in use | DyskLab")}
   description={s(
-    `${cases.length} website, aplikasi web, dan aplikasi mobile yang dibangun DyskLab dan sudah dipakai: pendidikan, travel umroh, manufaktur, finansial, HR, dan layanan pelanggan.`,
-    `${cases.length} websites, web apps and mobile apps built by DyskLab and in use: education, umrah travel, manufacturing, finance, HR and customer service.`,
+    `${cases.length} website, aplikasi web, dan aplikasi mobile yang dibangun DyskLab dan sudah dipakai: pendidikan, travel umroh, manufaktur, konveksi, media, finansial, HR, dan layanan pelanggan.`,
+    `${cases.length} websites, web apps and mobile apps built by DyskLab and in use: education, umrah travel, manufacturing, apparel, news media, finance, HR and customer service.`,
   )}
   path={Astro.url.pathname}
   ogTitle={s("Portofolio DyskLab", "DyskLab portfolio")}
@@ -96,7 +96,7 @@ const clients = cases.filter((c) => c.client_project).length;
                   <ul class="dl-chips">{c.stack.map((x) => <li>{x}</li>)}</ul>
                   <div class="links">
                     {c.demo && <a class="dl-btn dl-btn-primary dl-btn-sm" href={c.demo} target="_blank" rel="noopener">{s("Kunjungi", "Visit")} {c.host}<span class="dl-arr" aria-hidden="true">↗</span><span class="dl-sr">{t.newTab}</span></a>}
-                    <a class="more" href={c.projectUrl} target="_blank" rel="noopener">{s("Studi kasus lengkap", "Full case study")} →<span class="dl-sr">{t.newTab}</span></a>
+                    {c.projectUrl && <a class="more" href={c.projectUrl} target="_blank" rel="noopener">{s("Studi kasus lengkap", "Full case study")} →<span class="dl-sr">{t.newTab}</span></a>}
                   </div>
                 </div>
               </li>

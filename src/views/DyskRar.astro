@@ -1,0 +1,55 @@
+---
+/* DyskRar product page: archiver with a GUI and a CLI. No release yet, so it links to the source. */
+import AppPage from "../components/AppPage.astro";
+import { pick, type Lang } from "../i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = <T,>(id: T, en: T): T => pick(lang, { id, en });
+---
+<AppPage
+  lang={lang}
+  slug="dyskrar"
+  name="DyskRar"
+  icon="/images/apps/dyskrar.png"
+  accent="#14b8a6"
+  accentHi="#2dd4bf"
+  repo="DyskLab/dyskrar"
+  title={s("DyskRar: pengarsip ZIP, 7z, TAR, dan RAR open source | DyskLab", "DyskRar: an open-source ZIP, 7z, TAR and RAR archiver | DyskLab")}
+  description={s(
+    "DyskRar adalah pengarsip file open source ala WinRAR yang ditulis dengan Rust: buat, buka, ekstrak, dan uji ZIP, 7z, dan TAR, serta ekstrak RAR, lewat jendela atau terminal.",
+    "DyskRar is an open-source archiver in the spirit of WinRAR, written in Rust: create, browse, extract and test ZIP, 7z and TAR, and extract RAR, from a window or the terminal.",
+  )}
+  badge={s("Gratis · MIT License", "Free · MIT License")}
+  h1={s(["Buka arsip,", "ambil yang perlu."], ["Open the archive,", "take what you need."])}
+  lede={s(
+    "Pengarsip file sederhana ala WinRAR. Seret arsip ke jendela, cari isinya, lalu ekstrak semuanya atau beberapa file saja.",
+    "A simple file archiver in the spirit of WinRAR. Drag an archive into the window, search it, then extract everything or just a few files.",
+  )}
+  chips={["ZIP", "7z", "RAR", "TAR", "TAR.GZ", "TAR.BZ2", "TAR.XZ"]}
+  note={s("Belum ada unduhan siap pakai. Untuk sekarang, build dari kode sumber dengan Rust.", "There is no ready-made download yet. For now, build it from source with Rust.")}
+  shot={{ src: "/images/products/dyskrar/arsip.jpg", alt: s("Isi arsip ZIP di DyskRar dengan tiga entri terpilih", "A ZIP archive in DyskRar with three entries selected"), width: 1376, height: 864 }}
+  demo={{
+    kick: "Terminal",
+    h2: s("Perintah yang sama, tanpa jendela.", "The same work, without the window."),
+    sub: s("Satu binary untuk GUI dan CLI. Tanpa argumen, DyskRar membuka jendela. Dengan perintah, ia bekerja langsung di terminal atau skrip.", "One binary is both GUI and CLI. With no arguments DyskRar opens its window. With a command, it works right in your terminal or script."),
+  }}
+  features={[
+    { t: s("Buat dan tambah", "Create and add"), d: s("Buat ZIP, 7z, atau TAR dari file dan folder dengan tingkat kompresi 0–9, lalu tambahkan file ke ZIP yang sudah ada.", "Make ZIP, 7z or TAR archives from files and folders at compression level 0–9, then add files to an existing ZIP.") },
+    { t: s("Ekstrak sebagian", "Partial extraction"), d: s("Pilih beberapa file dengan Shift atau ⌘. Memilih folder berarti semua isinya ikut.", "Pick several files with Shift or ⌘. Choosing a folder takes everything inside it.") },
+    { t: s("Uji integritas", "Integrity test"), d: s("Periksa apakah arsip rusak sebelum dikirim atau dihapus sumbernya.", "Check an archive for damage before you send it or delete the originals.") },
+    { t: s("Cari di dalam arsip", "Search inside"), d: s("Saring daftar file sambil mengetik, lengkap dengan ukuran asli, ukuran terkompresi, dan tanggal.", "Filter the list as you type, with original size, compressed size and date for each file.") },
+    { t: s("Seret dan lepas", "Drag and drop"), d: s("Lepaskan arsip di jendela untuk langsung membukanya.", "Drop an archive on the window to open it.") },
+    { t: s("Ditulis dengan Rust", "Written in Rust"), d: s("Antarmuka egui, tanpa Electron, dan berjalan sepenuhnya di komputer Anda.", "An egui interface, no Electron, running entirely on your computer.") },
+  ]}
+  more={{
+    h2: s("Yang belum bisa dilakukan.", "What it can't do yet."),
+    items: [
+      s("RAR hanya bisa dibuka dan diekstrak. Formatnya tertutup, jadi arsip RAR tidak bisa dibuat.", "RAR is read-only. The format is proprietary, so DyskRar can't create RAR archives."),
+      s("Arsip ZIP, 7z, dan RAR ber-password bisa diekstrak, tetapi belum bisa dibuat.", "Password-protected ZIP, 7z and RAR archives can be extracted but not created."),
+      s("Menambah file ke arsip yang sudah ada hanya untuk ZIP.", "Adding files to an existing archive works for ZIP only."),
+      s("Antarmukanya berbahasa Indonesia.", "The interface is in Indonesian."),
+    ],
+  }}
+>
+  <pre><code><i># {s("build dari kode sumber", "build from source")}</i>{"\n"}git clone https://github.com/DyskLab/dyskrar{"\n"}cd dyskrar && cargo build --release{"\n\n"}<i># {s("buat, lihat, uji, ekstrak", "create, list, test, extract")}</i>{"\n"}<b>dyskrar a</b> {s("arsip.zip foto dokumen", "archive.zip photos docs")} -l 9{"\n"}<b>dyskrar l</b> {s("arsip.zip", "archive.zip")}{"\n"}<b>dyskrar t</b> {s("arsip.zip", "archive.zip")}{"\n"}<b>dyskrar x</b> {s("arsip.zip -o tujuan", "archive.zip -o target")}</code></pre>
+</AppPage>

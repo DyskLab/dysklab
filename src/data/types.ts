@@ -12,7 +12,7 @@ export interface Case {
   problem: string; built: string; result: string;
   problem_en?: string; built_en?: string; result_en?: string;
   draft?: boolean; client_project?: boolean;
-  image: string | null; stack: string[]; projectUrl: string; demo?: string;
+  image: string | null; stack: string[]; projectUrl?: string; demo?: string;
 }
 export interface Testimonial {
   quote: string; name: string; role?: string; company?: string; rating?: number; draft?: boolean;
