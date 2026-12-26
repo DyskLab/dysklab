@@ -33,7 +33,7 @@ These rules only run on Vercel, not in `npm run dev`.
 - Build-time GitHub data: `src/lib/releases.ts` (direct download of the newest release, pre-releases included) and
   `src/lib/github.ts` (star counts, shown only from 10 up)
 - Content for the company section: `src/data/content.ts`
-- Shell and SEO: `src/layouts/Base.astro`; logo `src/components/Logo.astro` (ink #14161a, off-white #f7f7f4, blue #4d7cff)
+- Shell and SEO: `src/layouts/Base.astro`; logo `src/components/Logo.astro` (drawn from `public/favicon.svg`: navy #110f49, green #05bf80 to blue #0a8bdc)
 - Images: `public/images/apps/`, `public/images/products/<slug>/`, `public/images/cases/`, share card `public/og.jpg`
 
 Deploy: import the repo into Vercel (Astro is auto-detected) and add the `dysklab.fanny.dev` domain (a CNAME to
