@@ -29,6 +29,11 @@ const links = [
       <Logo size={88} />
       <h1>DyskLab</h1>
       <p>{s("Software open source gratis dan aplikasi custom, dibuat di Gresik.", "Free open-source software and custom apps, made in Gresik, Indonesia.")}</p>
+      <p>
+        {s("Lab kecil untuk ide-ide besar 🧪", "A small lab for big ideas 🧪")}<br />
+        {s("🎬 Animasi • Cerita • Teknologi", "🎬 Animation • Stories • Technology")}<br />
+        {s("🤝 Sponsor & kolaborasi: DM", "🤝 Sponsorship & collaboration: DM")}
+      </p>
       <ul>
         {links.map((l) => (
           <li><a href={l.url}><span class="lk-dot"><Icon name={l.icon} size={24} /></span><span><b>{l.name}</b> <small>{l.handle}</small></span></a></li>
