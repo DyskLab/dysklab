@@ -1,0 +1,81 @@
+---
+/*
+  Hero for every page: the oversized wordmark (first part outlined, second part solid) between
+  two rules, then headline and actions beside the picture, and the facts as one strip below.
+  Default slot: buttons and notes under the text. `art` slot: replaces the picture.
+*/
+interface Props {
+  mark: [string, string];
+  h1: string;
+  lede: string;
+  facts: string[];
+  shot?: { src: string; alt: string; width: number; height: number };
+  cap: string; // caption line under the picture
+  tag?: string; // small label at the right of the caption
+}
+const { mark, h1, lede, facts, shot, cap, tag } = Astro.props;
+---
+<header class="hr">
+  <div class="dl-wrap">
+    <p class="hr-mark dl-plate" aria-hidden="true"><span class="hr-word"><span class="hr-out">{mark[0]}</span>{mark[1]}</span></p>
+    <div class="hr-cols">
+      <div class="hr-copy">
+        <h1>{h1}</h1>
+        <p>{lede}</p>
+        <slot />
+      </div>
+      <figure class="hr-fig">
+        <div class="hr-art">
+          <slot name="art">{shot && <img {...shot} style={`aspect-ratio:${Math.max(shot.width / shot.height, 16 / 9).toFixed(3)}`} fetchpriority="high" decoding="async" />}</slot>
+        </div>
+        <figcaption class="dl-mono"><span>{cap}</span>{tag && <span class="hr-tag">{tag}</span>}</figcaption>
+      </figure>
+    </div>
+    <ul class="hr-facts">{facts.map((f) => <li>{f}</li>)}</ul>
+  </div>
+</header>
+
+<style>
+  .hr { padding: 88px 0 96px; }
+  .hr-mark {
+    margin: 0; padding: 26px 0 30px; text-align: center; white-space: nowrap; color: var(--ink);
+    font-size: min(148px, 12.4vw); font-weight: 900; line-height: 0.9; letter-spacing: -0.045em; text-transform: uppercase;
+  }
+  /* construction lines through the middle of the word */
+  .hr-word { position: relative; display: inline-block; }
+  .hr-word::before, .hr-word::after { content: ""; position: absolute; z-index: 1; pointer-events: none; }
+  .hr-word::before { left: 50%; top: -26px; bottom: -30px; border-left: 1px dashed var(--line-2); }
+  .hr-word::after { top: 50%; left: -24px; right: -24px; border-top: 1px dashed var(--line-2); }
+  /* stroke painted under a paper-coloured fill, so overlapping contours inside heavy letters stay hidden */
+  .hr-out { color: var(--bg); -webkit-text-stroke: 0.028em var(--ink); paint-order: stroke fill; margin-right: 0.03em; }
+
+  .hr-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 64px; align-items: center; margin-top: 56px; }
+  h1 { font-size: clamp(27px, 3vw, 38px); font-weight: 600; line-height: 1.12; letter-spacing: -0.03em; }
+  .hr-copy > p { margin: 18px 0 0; font-size: 16px; }
+  .hr-copy :global(.dl-actions) { gap: 8px; }
+  .hr-copy :global(.hr-note) { margin: 16px 0 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+  .hr-fig { margin: 0; border-radius: 24px; border: 1px solid var(--ink); background: var(--card); box-shadow: var(--shadow); overflow: hidden; }
+  .hr-art :global(> img) { display: block; width: 100%; height: auto; object-fit: cover; object-position: top; }
+  figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 18px; border-top: 1px solid var(--line-2); color: var(--text); }
+  .hr-tag { flex: none; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 11px; }
+  .hr-facts { list-style: none; margin: 56px 0 0; padding: 0; display: flex; border-block: 1px solid var(--line-2); color: var(--ink); font-size: 15px; font-weight: 500; line-height: 1.4; }
+  .hr-facts li { flex: 1 1 auto; display: grid; place-items: center; padding: 16px 20px; text-align: center; }
+  .hr-facts li + li { border-left: 1px solid var(--line); }
+
+  @media (max-width: 1020px) {
+    .hr-cols { grid-template-columns: 1fr; gap: 36px; }
+    .hr-copy { max-width: 620px; }
+  }
+  @media (max-width: 640px) {
+    .hr { padding: 72px 0 64px; }
+    .hr-mark { padding: 18px 0 20px; }
+    .hr-word::before { top: -18px; bottom: -20px; }
+    .hr-word::after { left: 0; right: 0; }
+    .hr-cols { margin-top: 36px; }
+    .hr-fig { border-radius: 18px; }
+    .hr-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 36px; background: var(--line); }
+    .hr-facts li { padding: 14px 10px; background: var(--bg); }
+    .hr-facts li + li { border: 0; }
+    .hr-facts li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+</style>

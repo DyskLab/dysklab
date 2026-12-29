@@ -1,0 +1,58 @@
+---
+/* DyskVtuber product page: anime avatar driven by the webcam. Shown, not distributed (private repo). */
+import AppPage from "../components/AppPage.astro";
+import { pick, type Lang } from "../i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = <T,>(id: T, en: T): T => pick(lang, { id, en });
+const keys: [string, string][] = [
+  [s("Ekspresi: malu, takut, marah, berpikir", "Expressions: blush, scared, angry, thinking"), "⌃ ⌥ 1–4"],
+  [s("Pasang atau lepas aksesoris", "Put an accessory on or off"), "⌃ ⌥ ⇧ 1–9"],
+  [s("Kalibrasi wajah", "Calibrate your face"), "⌃ ⌥ 0"],
+  [s("Tidur / bangun", "Sleep / wake"), "⌃ ⌥ S"],
+];
+---
+<AppPage
+  lang={lang}
+  slug="dyskvtuber"
+  name="DyskVtuber"
+  icon="/images/apps/dyskvtuber.png"
+  title={s("DyskVtuber: avatar anime dari webcam untuk Mac | DyskLab", "DyskVtuber: a webcam anime avatar for the Mac | DyskLab")}
+  description={s(
+    "DyskVtuber menggerakkan avatar anime dengan webcam Mac: pelacakan wajah dan badan, baju, aksesoris, dan impor Live2D, untuk OBS, Discord, dan panggilan video.",
+    "DyskVtuber moves an anime avatar with your Mac's webcam: face and body tracking, outfits, accessories and Live2D import, for OBS, Discord and video calls.",
+  )}
+  badge={s("Aplikasi Mac", "Mac app")}
+  h1={s(["Wajah Anda bergerak,", "avatarnya ikut."], ["You move,", "your avatar follows."])}
+  lede={s(
+    "Webcam membaca wajah dan badan Anda, lalu menggerakkan avatar anime secara langsung. Pakai untuk siaran di OBS, ngobrol di Discord, atau panggilan video tanpa memperlihatkan wajah.",
+    "Your webcam reads your face and body and moves an anime avatar live. Use it to stream with OBS, talk on Discord or join video calls without showing your face.",
+  )}
+  chips={["Swift", "Apple Vision", "Live2D Cubism", "OBS · Discord", "macOS 14+"]}
+  note={s("DyskVtuber dipakai sendiri dan belum dirilis untuk umum.", "DyskVtuber is used in-house and not publicly released yet.")}
+  shot={{ src: "/images/products/dyskvtuber/outfits.jpg", alt: s("Wibu Denial, karakter bawaan DyskVtuber, dalam lima baju: varsity, tech, kimono, mantel, dan armor", "Wibu Denial, DyskVtuber's built-in character, in five outfits: varsity, tech, kimono, coat and armor"), width: 1400, height: 667 }}
+  demo={{
+    kick: s("Pintasan", "Shortcuts"),
+    h2: s("Ganti ekspresi tanpa pindah jendela.", "Change expression without switching windows."),
+    sub: s("Pintasan tetap bekerja saat OBS atau game ada di depan, dan semuanya bisa diganti di Pengaturan.", "Shortcuts keep working while OBS or a game is in front, and every one can be changed in the settings."),
+  }}
+  features={[
+    { t: s("Karakter siap pakai", "A character included"), d: s("Wibu Denial punya 12 baju, 7 gaya rambut, dan 14 aksesoris. Warnanya bisa diganti.", "Wibu Denial comes with 12 outfits, 7 hairstyles and 14 accessories. Colors can be changed.") },
+    { t: s("Impor Live2D", "Live2D import"), d: s("Punya model sendiri? Masukkan file Live2D Cubism (.model3.json).", "Have your own model? Bring in a Live2D Cubism file (.model3.json).") },
+    { t: s("Wajah, lengan, dan kaki", "Face, arms and legs"), d: s("Pelacakan lengan dan kaki tersedia untuk Wibu Denial, dan bisa dimatikan.", "Arm and leg tracking works with Wibu Denial and can be turned off.") },
+    { t: s("Sumber Browser di OBS", "Browser source in OBS"), d: s("Tempel satu alamat lokal dan avatar muncul dengan latar transparan.", "Paste one local address and the avatar appears on a transparent background.") },
+    { t: s("Kamera di Discord", "A camera in Discord"), d: s("Lewat OBS Virtual Camera, avatar bisa dipilih sebagai kamera. Crop dan latarnya diatur di tab Siaran.", "Through OBS Virtual Camera the avatar can be picked as a camera, with its own crop and background.") },
+    { t: s("Aksesoris dan gaya tersimpan", "Accessories and saved styles"), d: s("Tambah PNG sendiri, atur lapisan, ukuran, dan putarannya, lalu simpan kombinasinya.", "Add your own PNGs, set their layer, size and rotation, then save the whole look.") },
+  ]}
+  more={{
+    h2: s("Hal yang perlu diketahui.", "Good to know."),
+    items: [
+      s("Pelacakan berjalan di Mac dengan Apple Vision. Gambar kamera tidak disimpan atau diunggah.", "Tracking runs on your Mac with Apple Vision. Camera images are not saved or uploaded."),
+      s("Untuk Discord, OBS perlu dipasang dan Start Virtual Camera diklik sekali. Setelah itu OBS tidak perlu dibuka.", "For Discord, install OBS and click Start Virtual Camera once. After that OBS doesn't need to be open."),
+      s("Avatar tidur sendiri kalau wajah tidak terlihat selama 10 detik.", "The avatar falls asleep when no face is seen for 10 seconds."),
+      s("Antarmuka aplikasinya berbahasa Indonesia.", "The app's interface is in Indonesian."),
+    ],
+  }}
+>
+  <dl>{keys.map(([t, k]) => <div><dt><kbd>{k}</kbd></dt><dd>{t}</dd></div>)}</dl>
+</AppPage>

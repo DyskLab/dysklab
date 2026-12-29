@@ -1,12 +1,11 @@
 ---
 /*
-  /opensource/ (and /en/opensource/): the open-source products, in the shared JasaWeb-style
-  layout (styles/site.css): centred grid-lined hero with floating product icons and a product
-  strip, an interactive product showcase (list on the left, the chosen product on the right,
-  accordion on phones), why open source as numbered steps, support, and the FAQ. The company
-  home (Home.astro) links here; custom work lives there and on /portfolio/.
+  /opensource/ (and /en/opensource/): the open-source products as open cards (picture, what it
+  does, platforms, links), why open source, support, and the FAQ. The company home (Home.astro)
+  links here; custom work lives there and on /portfolio/.
 */
 import Base from "../layouts/Site.astro";
+import Hero from "../components/Hero.astro";
 import SiteNav from "../components/SiteNav.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import Faq from "../components/SiteFaq.astro";
@@ -29,95 +28,88 @@ const wa = waNumber(content.whatsapp);
 /* ---------- products ---------- */
 const meta = {
   dyskfiles: {
-    repo: "DyskLab/dyskfiles", match: /\.dmg$/i, color: "#3b82f6", shot: "/images/products/dyskfiles/01-grid.jpg",
+    repo: "DyskLab/dyskfiles", match: /\.dmg$/i, shot: "/images/products/dyskfiles/01-grid.jpg",
     tag: { id: "Semua aset Anda, di folder yang bisa dibaca.", en: "All your assets, in folders you can read." },
     text: { id: "Pengelola koleksi gambar, video, audio, dan teks. Setiap item disimpan sebagai file asli plus JSON, tanpa database.", en: "A library for images, video, audio and text. Every item is kept as the original file plus JSON, with no database." },
     points: { id: ["Tag, folder, smart folder, dan filter", "Palet warna, rating, catatan, dan URL", "Impor dari Eagle, untuk Mac dan Windows"], en: ["Tags, folders, smart folders and filters", "Colour palettes, ratings, notes and URLs", "Imports Eagle libraries, on Mac and Windows"] },
     platforms: ["macOS", "Windows"],
   },
   dyskfocus: {
-    repo: "DyskLab/dyskfocus", match: /\.dmg$/i, color: "#6d5dfc", shot: "/images/products/dyskfocus/01-today.jpg",
+    repo: "DyskLab/dyskfocus", match: /\.dmg$/i, shot: "/images/products/dyskfocus/01-today.jpg",
     tag: { id: "Kosongkan kepala. Biar DyskFocus yang ingat.", en: "Empty your head. Let DyskFocus remember." },
     text: { id: "Pengelola tugas bergaya OmniFocus yang Anda host sendiri: inbox, project, tag, perspektif, review, dan forecast.", en: "An OmniFocus-style task manager you host yourself: inbox, projects, tags, perspectives, review and forecast." },
     points: { id: ["Tambah tugas dengan satu kalimat", "Web, PWA, dan aplikasi Mac tanpa server", "Sinkron real-time dan web push"], en: ["Add tasks in one plain sentence", "Web, PWA, and a serverless Mac app", "Real-time sync and web push"] },
     platforms: ["Web", "PWA", "macOS"],
   },
   dyskflow: {
-    repo: "DyskLab/dyskflow", match: /./, color: "#e8412c", shot: "/images/products/dyskflow/04-editor.jpg",
+    repo: "DyskLab/dyskflow", match: /./, shot: "/images/products/dyskflow/04-editor.jpg",
     tag: { id: "CMS Laravel. Tanpa build step.", en: "A Laravel CMS. No build step." },
     text: { id: "Page builder visual dengan 65 widget, pasang lewat wizard tanpa terminal, dan update satu tombol dari GitHub.", en: "A visual page builder with 65 widgets, a no-terminal install wizard, and one-click updates from GitHub." },
     points: { id: ["Page builder ala Elementor", "SEO bawaan dan dua bahasa", "Jalan di shared hosting"], en: ["Elementor-style page builder", "Built-in SEO and two languages", "Runs on shared hosting"] },
     platforms: ["Web", "PHP 8.3+"],
   },
   dysklink: {
-    repo: "DyskLab/dysklink-mac", match: /mac.*\.zip$/i, color: "#2dd4a7", shot: "/images/products/dysklink/showcase.jpg",
+    repo: "DyskLab/dysklink-mac", match: /mac.*\.zip$/i, shot: "/images/products/dysklink/showcase.jpg",
     tag: { id: "Komputer dan Android, satu jaringan.", en: "Computer and Android, one network." },
     text: { id: "File, clipboard, notifikasi, SMS, layar HP, dan remote control lewat Wi-Fi lokal, tanpa cloud dan tanpa akun. Plus alat ekstra untuk Mac dan Windows.", en: "Files, clipboard, notifications, SMS, phone screen and remote control over local Wi-Fi, with no cloud and no account. Plus extra tools for Mac and Windows." },
     points: { id: ["Terenkripsi, langsung antar perangkat", "Notch/Island, Clipboard History, Launcher", "Perawatan PC dan kontrol baterai"], en: ["Encrypted, straight between devices", "Notch/Island, Clipboard History, Launcher", "PC care and battery control"] },
     platforms: ["macOS", "Windows", "Android"],
   },
   dyskos: {
-    repo: null, match: /./, color: "#ea6a1f", shot: "/images/products/dyskos/01-chat.jpg",
+    repo: null, match: /./, shot: "/images/products/dyskos/01-chat.jpg",
     tag: { id: "Semua agen AI Anda, satu dasbor.", en: "All your AI agents, one dashboard." },
     text: { id: "Dasbor lokal untuk menjalankan Claude Code, Codex, OpenCode, dan Hermes berdampingan, dari Mac atau HP. Setiap agen punya sesi sendiri, dan Anda yang menyetujui apa yang boleh dijalankan.", en: "A local dashboard for running Claude Code, Codex, OpenCode and Hermes side by side, from your Mac or your phone. Each agent gets its own session, and you approve what it may run." },
     points: { id: ["Serahkan sesi ke agen lain saat kuota habis", "Model lain lewat 9router, plus hemat token dan Skills", "Hanya di Mac Anda, HP lewat Tailscale"], en: ["Hand a session to another agent when a quota runs out", "Other models through 9router, plus token saver and Skills", "Stays on your Mac, phone access through Tailscale"] },
     platforms: ["macOS", "Web", "PWA"],
   },
   dyskstream: {
-    repo: "DyskLab/dyskstream", match: /\.dmg$/i, color: "#a855f7", shot: "/images/products/dyskstream/monitor.jpg",
+    repo: "DyskLab/dyskstream", match: /\.dmg$/i, shot: "/images/products/dyskstream/monitor.jpg",
     tag: { id: "Chat jadi point, point jadi alert.", en: "Chat earns points, points buy alerts." },
     text: { id: "Bot YouTube Live yang Anda jalankan sendiri. Penonton dapat point dari setiap komentar dan menukarnya dengan alert ala Saweria di OBS, tanpa login dan tanpa API key.", en: "A YouTube Live bot you run yourself. Viewers earn points for every comment and spend them on Saweria-style alerts in OBS, with no login and no API key." },
     points: { id: ["Overlay OBS: alert, chat, leaderboard, goal, avatar", "Scene segera mulai, istirahat, dan selesai", "Command !point dan !rank lewat Nightbot"], en: ["OBS overlays: alerts, chat, leaderboard, goal, avatars", "Starting soon, be right back and ended scenes", "!point and !rank through Nightbot"] },
     platforms: ["Web", "macOS", "Windows"],
   },
   dyskpos: {
-    repo: "DyskLab/dyskpos", match: /./, color: "#10b981", shot: "/images/products/dyskpos/02-pos-checkout.jpg",
+    repo: "DyskLab/dyskpos", match: /./, shot: "/images/products/dyskpos/02-pos-checkout.jpg",
     tag: { id: "Kasir, stok, dan pembukuan toko.", en: "Checkout, stock and the books." },
     text: { id: "Aplikasi kasir open source untuk toko dan UMKM: checkout dengan barcode, stok per gudang, pembelian, piutang dan hutang, PPN, member, dan poin.", en: "An open-source point of sale for shops: barcode checkout, stock per warehouse, purchasing, receivables and payables, VAT, members and points." },
     points: { id: ["Tetap jualan saat offline, sinkron saat online", "Multi-gudang, batch, dan kedaluwarsa", "WhatsApp, Midtrans, Xendit, dan REST API"], en: ["Keeps selling offline, syncs when back", "Multi-warehouse, batches and expiry dates", "WhatsApp, Midtrans, Xendit and a REST API"] },
     platforms: ["Web", "PWA"],
   },
   dyskmedia: {
-    repo: null, match: /./, color: "#ec4899", shot: "/images/products/dyskmedia/calendar.jpg",
+    repo: null, match: /./, shot: "/images/products/dyskmedia/calendar.jpg",
     tag: { id: "Satu kalender untuk semua platform.", en: "One calendar for every platform." },
     text: { id: "Perencana konten yang Anda host sendiri: upload video, jadwalkan post ke YouTube, TikTok, Instagram, Threads, X, dan Facebook, lalu balas komentar dan DM dari satu inbox.", en: "A content planner you host yourself: upload videos, schedule posts to YouTube, TikTok, Instagram, Threads, X and Facebook, then answer comments and DMs from one inbox." },
     points: { id: ["Banyak akun per platform", "Balasan otomatis berdasarkan kata kunci", "Akun demo untuk mencoba tanpa mengirim apa pun"], en: ["Several accounts per platform", "Keyword-based auto replies", "Demo accounts to try it without posting anything"] },
     platforms: ["Web"],
   },
   dyskadmin: {
-    repo: null, match: /./, color: "#475569", shot: "/images/products/dyskadmin/dashboard.jpg",
+    repo: null, match: /./, shot: "/images/products/dyskadmin/dashboard.jpg",
     tag: { id: "Dev environment Mac, satu dasbor.", en: "Your Mac dev environment, one dashboard." },
     text: { id: "Dasbor lokal untuk Homebrew, Docker, Laravel Herd, versi bahasa, file konfigurasi, dan statistik sistem, plus terminal sungguhan di browser.", en: "A local dashboard for Homebrew, Docker, Laravel Herd, language versions, config files and system stats, plus a real terminal in the browser." },
     points: { id: ["Satu binary Go, tanpa dependensi", "Pilih versi PHP, Node, Python, Go, Java, Ruby", "Suhu, GPU, dan baterai tanpa sudo"], en: ["One Go binary, no dependencies", "Pick PHP, Node, Python, Go, Java or Ruby versions", "Temperatures, GPU and battery without sudo"] },
     platforms: ["macOS"],
   },
   dyskshot: {
-    repo: "DyskLab/dyskshot", match: /\.dmg$/i, color: "#a855f7", shot: "/images/products/dyskshot/editor.jpg",
+    repo: "DyskLab/dyskshot", match: /\.dmg$/i, shot: "/images/products/dyskshot/editor.jpg",
     tag: { id: "Tangkap, coret, rekam, bagikan.", en: "Capture, mark up, record, share." },
     text: { id: "Aplikasi menu bar untuk screenshot dan rekam layar di Mac. Hasilnya muncul di thumbnail Quick Access, siap disalin, diberi anotasi, di-pin, dibaca teksnya, atau diunggah.", en: "A menu bar app for screenshots and screen recordings on the Mac. Each capture lands in a Quick Access thumbnail, ready to copy, annotate, pin, read the text from, or upload." },
     points: { id: ["Editor anotasi dengan panah, blur, spotlight, dan nomor", "Rekam MP4 atau GIF dengan mikrofon, audio sistem, dan kamera", "Native Swift, tanpa Electron, semua tetap di Mac Anda"], en: ["Annotation editor with arrows, pixelate, spotlight and counters", "Records MP4 or GIF with mic, system audio and camera", "Native Swift, no Electron, everything stays on your Mac"] },
     platforms: ["macOS"],
   },
-  dyskrar: {
-    repo: "DyskLab/dyskrar", match: /./, color: "#14b8a6", shot: "/images/products/dyskrar/arsip.jpg",
-    tag: { id: "Arsip dibuka, diperiksa, diekstrak.", en: "Open, check and extract archives." },
-    text: { id: "Pengarsip file sederhana ala WinRAR. Lihat isi arsip, pilih file yang perlu, lalu ekstrak, dari jendela atau terminal.", en: "A simple archiver in the spirit of WinRAR. Look inside an archive, pick the files you need and extract them, from a window or the terminal." },
-    points: { id: ["ZIP, 7z, TAR, dan ekstrak RAR", "Cari, pilih sebagian, dan uji integritas", "Satu binary Rust untuk GUI dan CLI"], en: ["ZIP, 7z, TAR, and RAR extraction", "Search, partial extraction and integrity tests", "One Rust binary for both GUI and CLI"] },
-    platforms: ["macOS", "CLI"],
-  },
   dyskrecord: {
-    repo: null, match: /./, color: "#ef4b4b", shot: "/images/products/dyskrecord/editor.jpg",
+    repo: null, match: /./, shot: "/images/products/dyskrecord/editor.jpg",
     tag: { id: "Rekam, rapikan, ekspor.", en: "Record, clean up, export." },
     text: { id: "Perekam suara multi-track ala Audacity. Setiap rekaman jadi klip sendiri yang bisa dipotong, digabung, dipindah, dan dibersihkan dari noise.", en: "A multi-track voice recorder in the spirit of Audacity. Every take is its own clip you can split, merge, move and clean of noise." },
     points: { id: ["Push-to-talk dengan tombol pilihan sendiri", "Hapus noise dan jeda kosong, ratakan volume", "Ekspor WAV, FLAC, MP3, OGG, dan AIFF"], en: ["Push-to-talk on a key you choose", "Remove noise and dead air, even out the volume", "Exports WAV, FLAC, MP3, OGG and AIFF"] },
     platforms: ["macOS"],
   },
-  dyskex: {
-    repo: null, match: /./, color: "#f2a900", shot: "/images/products/dyskex/token-usage.jpg",
-    tag: { id: "Autocomplete AI yang memilih modelnya sendiri.", en: "AI autocomplete that picks its own model." },
-    text: { id: "Ekstensi VS Code yang menemukan backend AI yang sudah Anda punya, dari 9router dan Anthropic API sampai login Claude Code, lalu memilih model untuk tiap tugas.", en: "A VS Code extension that finds the AI backends you already have, from 9router and the Anthropic API to your Claude Code login, then picks a model for each task." },
-    points: { id: ["Saran saat mengetik, terima dengan Tab", "Ubah atau jelaskan kode yang dipilih", "Anggaran token harian dan bulanan"], en: ["Suggestions while you type, accepted with Tab", "Edit or explain the selected code", "Daily and monthly token budgets"] },
-    platforms: ["VS Code"],
+  dyskvtuber: {
+    repo: null, match: /./, shot: "/images/products/dyskvtuber/outfits.jpg",
+    tag: { id: "Webcam menggerakkan avatar anime Anda.", en: "Your webcam moves your anime avatar." },
+    text: { id: "Aplikasi Mac yang membaca wajah dan badan lewat webcam, lalu menggerakkan avatar anime untuk OBS, Discord, dan panggilan video.", en: "A Mac app that reads your face and body through the webcam and moves an anime avatar for OBS, Discord and video calls." },
+    points: { id: ["Karakter bawaan dengan 12 baju dan 14 aksesoris", "Impor model Live2D Cubism sendiri", "Gambar kamera tidak disimpan atau diunggah"], en: ["Built-in character with 12 outfits and 14 accessories", "Import your own Live2D Cubism models", "Camera images are never saved or uploaded"] },
+    platforms: ["macOS"],
   },
 } as const;
 
@@ -128,7 +120,7 @@ const products = await Promise.all(
     return { ...a, ...m, version: dl.version, star, url: href(lang, a.page), kindL: lang === "id" ? a.kind : a.kind_en };
   })
 );
-const allRepos = ["DyskLab/dyskfiles", "DyskLab/dyskfocus", "DyskLab/dyskflow", "DyskLab/dysklink-mac", "DyskLab/dysklink-desktop", "DyskLab/dysklink-android", "DyskLab/dyskstream", "DyskLab/dyskpos", "DyskLab/dyskshot", "DyskLab/dyskrar"];
+const allRepos = ["DyskLab/dyskfiles", "DyskLab/dyskfocus", "DyskLab/dyskflow", "DyskLab/dysklink-mac", "DyskLab/dysklink-desktop", "DyskLab/dysklink-android", "DyskLab/dyskstream", "DyskLab/dyskpos", "DyskLab/dyskshot"];
 const starTotal = await totalStars(allRepos);
 const showStars = starTotal !== null && starTotal >= 25;
 
@@ -136,15 +128,15 @@ const showStars = starTotal !== null && starTotal >= 25;
 const T = L({
   id: {
     title: "Software open source DyskLab untuk Mac, Windows, Android, dan web | DyskLab",
-    description: "Tiga belas aplikasi gratis dan open source dari DyskLab: DyskFiles, DyskFocus, DyskFlow, DyskLink, DyskStream, DyskPOS, DyskShot, dan lainnya. Tanpa iklan, tanpa akun, kode terbuka di GitHub.",
+    description: "Dua belas aplikasi gratis dan open source dari DyskLab: DyskFiles, DyskFocus, DyskFlow, DyskLink, DyskStream, DyskPOS, DyskShot, dan lainnya. Tanpa iklan, tanpa akun, kode terbuka di GitHub.",
     cta: "Lihat produk",
     badge: "Gratis · MIT License · tanpa akun",
     h1a: "Software open source", h1b: "untuk kerja sehari-hari.",
     lede: "DyskLab membuat aplikasi gratis untuk Mac, Windows, Android, dan web. Kelola aset, tugas, situs, konten, live stream, kasir toko, dan screenshot, lalu hubungkan HP ke komputer. Tanpa iklan, tanpa akun, dan kodenya terbuka untuk siapa saja.",
-    explore: "Jelajahi produk", gh: "DyskLab di GitHub",
-    strip: ["13 produk", "macOS · Windows · Android · Web", "Data tetap milik Anda", "Dibuat di Gresik, Indonesia"],
+    gh: "DyskLab di GitHub",
+    strip: ["12 produk", "macOS · Windows · Android · Web", "Data tetap milik Anda", "Dibuat di Gresik, Indonesia"],
     starsLabel: (n: number) => `${n} star di GitHub`,
-    prodK: "Produk", prodH: "Tiga belas aplikasi, satu cara kerja:", prodH2: "sederhana, jujur, dan terbuka.",
+    prodK: "Produk", prodH: "Dua belas aplikasi, satu cara kerja:", prodH2: "sederhana, jujur, dan terbuka.",
     latest: "Versi terbaru", see: (n: string) => `Lihat ${n}`, code: "Kode",
     whyK: "Kenapa open source",
     whyH: "Software yang bisa Anda periksa, ubah, dan simpan sendiri.",
@@ -172,15 +164,15 @@ const T = L({
   },
   en: {
     title: "DyskLab open-source software for Mac, Windows, Android and the web | DyskLab",
-    description: "Thirteen free, open-source apps from DyskLab: DyskFiles, DyskFocus, DyskFlow, DyskLink, DyskStream, DyskPOS, DyskShot and more. No ads, no accounts, open code on GitHub.",
+    description: "Twelve free, open-source apps from DyskLab: DyskFiles, DyskFocus, DyskFlow, DyskLink, DyskStream, DyskPOS, DyskShot and more. No ads, no accounts, open code on GitHub.",
     cta: "See products",
     badge: "Free · MIT License · no account",
     h1a: "Open-source software", h1b: "for everyday work.",
     lede: "DyskLab makes free apps for Mac, Windows, Android and the web. Manage assets, tasks, websites, content, live streams, a shop till and screenshots, then link your phone to your computer. No ads, no accounts, and the code is open to everyone.",
-    explore: "Explore the products", gh: "DyskLab on GitHub",
-    strip: ["13 products", "macOS · Windows · Android · Web", "Your data stays yours", "Made in Gresik, Indonesia"],
+    gh: "DyskLab on GitHub",
+    strip: ["12 products", "macOS · Windows · Android · Web", "Your data stays yours", "Made in Gresik, Indonesia"],
     starsLabel: (n: number) => `${n} stars on GitHub`,
-    prodK: "Products", prodH: "Thirteen apps, one way of working:", prodH2: "simple, honest and open.",
+    prodK: "Products", prodH: "Twelve apps, one way of working:", prodH2: "simple, honest and open.",
     latest: "Latest version", see: (n: string) => `See ${n}`, code: "Code",
     whyK: "Why open source",
     whyH: "Software you can inspect, change and keep.",
@@ -208,12 +200,6 @@ const T = L({
   },
 });
 
-const whyIcons = [
-  '<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/>',
-  '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6M3 3l18 18"/>',
-  '<path d="M4 7h16v12H4zM4 7l2-3h12l2 3M9 12h6"/>',
-  '<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>',
-];
 const waHello = `https://wa.me/${wa}?text=${encodeURIComponent(T.waText)}`;
 
 const jsonLd = {
@@ -236,142 +222,96 @@ const jsonLd = {
     <SiteNav lang={lang} links={siteLinks(lang)} cta={{ href: "#produk", label: T.cta }} github={github} stars={showStars ? starTotal : null} />
 
     <main>
-      <!-- hero -->
-      <section class="hero dl-gridbg">
-        <ul class="float" aria-hidden="true">
-          {products.slice(0, 9).map((p, i) => <li class={`f${i}`} style={`--c:${p.color}`}><img src={p.icon} width="64" height="64" alt="" /></li>)}
+      <Hero
+        mark={["Open", "Source"]}
+        h1={`${T.h1a} ${T.h1b}`}
+        lede={T.lede}
+        facts={[...T.strip, ...(showStars ? [T.starsLabel(starTotal!)] : [])]}
+        cap={T.badge}
+      >
+        <div class="dl-actions">
+          <a class="dl-btn dl-btn-primary" href="#produk">{T.cta}</a>
+          <a class="dl-btn dl-btn-ghost" href={github} target="_blank" rel="noopener"><Icon name="github" size={16} />{T.gh}<span class="dl-sr">{t.newTab}</span></a>
+        </div>
+        <ul slot="art" class="icons">
+          {products.map((p) => <li><a href={p.url}><img src={p.icon} width="56" height="56" alt="" /><span>{p.name}</span></a></li>)}
         </ul>
-        <div class="dl-wrap dl-head-c hero-copy">
-          <p class="dl-eyebrow">{T.badge}</p>
-          <h1 class="dl-h1">{T.h1a}<br /><span class="dl-hl">{T.h1b}</span></h1>
-          <p class="dl-lede">{T.lede}</p>
-          <div class="dl-actions">
-            <a class="dl-btn dl-btn-primary" href="#produk">{T.explore}<span class="dl-arr" aria-hidden="true">↓</span></a>
-            <a class="dl-btn dl-btn-ghost" href={github} target="_blank" rel="noopener">{T.gh}<span class="dl-arr" aria-hidden="true"><Icon name="github" size={18} /></span><span class="dl-sr">{t.newTab}</span></a>
-          </div>
-          <ul class="dl-checks">
-            {T.strip.map((s) => <li>{s}</li>)}
-            {showStars && <li>★ {T.starsLabel(starTotal!)}</li>}
-          </ul>
-        </div>
-        <a class="scroll" href="#produk" aria-label={T.explore}><span aria-hidden="true">↓</span></a>
-      </section>
-
-      <!-- product strip -->
-      <section class="strip" aria-label={T.prodK}>
-        <div class="strip-track">
-          {[0, 1].map((copy) => (
-            <ul aria-hidden={copy === 1 ? "true" : undefined}>
-              {products.map((p) => (
-                <li style={`--c:${p.color}`}>
-                  <a href={p.url} tabindex={copy === 1 ? -1 : undefined}><img src={p.icon} width="32" height="32" alt="" /><span><b>{p.name}</b><small>{p.kindL}</small></span></a>
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </section>
+      </Hero>
 
       <!-- products -->
-      <section id="produk" class="dl-sec prod">
+      <section id="produk" class="dl-sec dl-alt">
         <div class="dl-wrap">
-          <div class="dl-head dl-head-c dl-reveal">
-            <p class="dl-eyebrow">{T.prodK}</p>
-            <h2 class="dl-h2">{T.prodH}<br /><span class="dl-hl">{T.prodH2}</span></h2>
+          <div class="dl-head dl-reveal">
+            <p class="dl-label">{T.prodK}</p>
+            <h2 class="dl-h2">{T.prodH} {T.prodH2}</h2>
           </div>
-          <div class="pr dl-reveal" data-pr>
-            {products.map((p, i) => (
-              <div class="pr-item dl-accent" style={`--accent:${p.color}`}>
-                <button class="pr-tab" type="button" id={`pr-t-${p.slug}`} aria-expanded={i === 0 ? "true" : "false"} aria-controls={`pr-p-${p.slug}`}>
-                  <span class="pr-n">{String(i + 1).padStart(2, "0")}</span>
-                  <img src={p.icon} width="40" height="40" alt="" loading="lazy" />
-                  <span class="pr-name"><b>{p.name}</b><small>{p.kindL}</small></span>
-                  <span class="pr-plus" aria-hidden="true"></span>
-                </button>
-                <article class="pr-panel" id={`pr-p-${p.slug}`} aria-labelledby={`pr-t-${p.slug}`} data-open={i === 0 ? "" : undefined}>
-                  <div class="pr-copy">
-                    <p class="pr-tag">{L(p.tag)}</p>
-                    <p class="pr-text">{L(p.text)}</p>
-                    <ul class="dl-list pr-pts">{L(p.points).map((x) => <li>{x}</li>)}</ul>
-                    <p class="pr-k">{lang === "id" ? "Platform" : "Platforms"}</p>
-                    <ul class="dl-chips">
-                      {p.platforms.map((x) => <li>{x}</li>)}
-                      {p.version && <li class="ver">{T.latest} v{p.version}</li>}
-                    </ul>
-                    <div class="pr-cta">
-                      <a class="dl-btn dl-btn-primary dl-btn-sm" href={p.url}>{T.see(p.name)}<span class="dl-arr" aria-hidden="true">→</span></a>
-                      {p.repo && (
-                        <a class="pr-star" href={`https://github.com/${p.repo}`} target="_blank" rel="noopener">
-                          ★ {t.star}{p.star !== null && p.star >= 10 && ` · ${p.star}`}<span class="dl-sr">{t.newTab}</span>
-                        </a>
-                      )}
-                    </div>
+          <ul class="pr">
+            {products.map((p) => (
+              <li class="dl-card dl-reveal">
+                <a class="pr-shot" href={p.url} tabindex="-1" aria-hidden="true"><img src={p.shot} width="1600" height="1000" alt="" loading="lazy" decoding="async" /></a>
+                <div class="pr-copy">
+                  <div class="pr-top">
+                    <img src={p.icon} width="44" height="44" alt="" loading="lazy" />
+                    <h3>{p.name}</h3>
+                    <small>{p.kindL}</small>
                   </div>
-                  <a class="pr-shot" href={p.url} tabindex="-1" aria-hidden="true">
-                    <span class="dl-shot">
-                      <span class="dl-bar"><i></i><i></i><i></i></span>
-                      {p.shot ? (
-                        <img src={p.shot} alt="" loading="lazy" decoding="async" />
-                      ) : (
-                        <span class="pr-art"><img src={p.icon} width="112" height="112" alt="" loading="lazy" /></span>
-                      )}
-                    </span>
-                  </a>
-                </article>
-              </div>
+                  <p class="pr-tag">{L(p.tag)}</p>
+                  <p>{L(p.text)}</p>
+                  <ul class="pr-pts">{L(p.points).map((x) => <li>{x}</li>)}</ul>
+                  <p class="dl-mono">{p.platforms.join(" · ")}{p.version && ` · ${T.latest} v${p.version}`}</p>
+                  <div class="pr-cta">
+                    <a class="dl-btn dl-btn-primary" href={p.url}>{T.see(p.name)}</a>
+                    {p.repo && (
+                      <a class="dl-link" href={`https://github.com/${p.repo}`} target="_blank" rel="noopener">
+                        ★ {t.star}{p.star !== null && p.star >= 10 && ` · ${p.star}`}<span class="dl-sr">{t.newTab}</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
       <!-- why open source -->
-      <section id="kenapa" class="dl-sec dl-alt">
+      <section id="kenapa" class="dl-sec dl-dark">
         <div class="dl-wrap">
-          <div class="dl-head dl-head-c dl-reveal">
+          <div class="dl-head dl-reveal">
             <p class="dl-label">{T.whyK}</p>
             <h2 class="dl-h2">{T.whyH}</h2>
           </div>
-          <ol class="why">
-            {T.why.map(([h, d], i) => (
-              <li class="dl-reveal">
-                <span class="why-node" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={whyIcons[i]} /><b>{i + 1}</b></span>
-                <div class="why-card">
-                  <small>{lang === "id" ? "Alasan" : "Reason"} 0{i + 1}</small>
-                  <h3>{h}</h3>
-                  <p>{d}</p>
-                </div>
-              </li>
-            ))}
+          <ol class="dl-rows">
+            {T.why.map(([h, d]) => <li class="dl-reveal"><h3>{h}</h3><p>{d}</p></li>)}
           </ol>
         </div>
       </section>
 
       <!-- support -->
       <section id="dukung" class="dl-sec">
-        <div class="dl-wrap">
-          <div class="support dl-reveal">
-            <div class="support-copy dl-featured">
-              <p class="support-k">{T.supK}</p>
-              <h2>{T.supH}</h2>
-              <p>{T.supP}</p>
-              <a class="dl-btn dl-btn-coffee" href={BMC} target="_blank" rel="noopener"><span aria-hidden="true">☕</span>{t.coffee}<span class="dl-arr" aria-hidden="true">→</span><span class="dl-sr">{t.newTab}</span></a>
+        <div class="dl-wrap dl-split">
+          <div>
+            <h2 class="dl-h2">{T.supK}</h2>
+            <p class="sup-h">{T.supH}</p>
+            <p class="dl-sub">{T.supP}</p>
+            <div class="dl-actions">
+              <a class="dl-btn dl-btn-primary" href={BMC} target="_blank" rel="noopener"><span aria-hidden="true">☕</span>{t.coffee}<span class="dl-sr">{t.newTab}</span></a>
             </div>
-            <div class="support-stars dl-card">
-              <p class="dl-label">{T.starEach}</p>
-              <ul class="star-list">
-                {products.filter((p) => p.repo).map((p) => (
-                  <li><a href={`https://github.com/${p.repo}`} target="_blank" rel="noopener" style={`--c:${p.color}`}>
-                    <img src={p.icon} width="24" height="24" alt="" />{p.name}<span class="s">★</span><span class="dl-sr">{t.newTab}</span>
-                  </a></li>
-                ))}
-                <li><a href="https://github.com/DyskLab/dysklink-desktop" target="_blank" rel="noopener" style="--c:#2dd4a7">
-                  <img src="/images/apps/dysklink.png" width="24" height="24" alt="" />DyskLink Windows<span class="s">★</span><span class="dl-sr">{t.newTab}</span>
+          </div>
+          <div>
+            <p class="dl-mono">{T.starEach}</p>
+            <ul class="star-list">
+              {products.filter((p) => p.repo).map((p) => (
+                <li><a href={`https://github.com/${p.repo}`} target="_blank" rel="noopener">
+                  <img src={p.icon} width="24" height="24" alt="" />{p.name}<span aria-hidden="true">★</span><span class="dl-sr">{t.newTab}</span>
                 </a></li>
-                <li><a href="https://github.com/DyskLab/dysklink-android" target="_blank" rel="noopener" style="--c:#2dd4a7">
-                  <img src="/images/apps/dysklink.png" width="24" height="24" alt="" />DyskLink Android<span class="s">★</span><span class="dl-sr">{t.newTab}</span>
+              ))}
+              {[["DyskLink Windows", "dysklink-desktop"], ["DyskLink Android", "dysklink-android"]].map(([n, r]) => (
+                <li><a href={`https://github.com/DyskLab/${r}`} target="_blank" rel="noopener">
+                  <img src="/images/apps/dysklink.png" width="24" height="24" alt="" />{n}<span aria-hidden="true">★</span><span class="dl-sr">{t.newTab}</span>
                 </a></li>
-              </ul>
-            </div>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -381,153 +321,45 @@ const jsonLd = {
 
     <SiteFooter lang={lang} />
   </div>
-  <script>
-    // Product showcase: one product open at a time (list + stage on desktop, accordion on phones).
-    document.querySelectorAll<HTMLElement>("[data-pr]").forEach((box) => {
-      const tabs = Array.from(box.querySelectorAll<HTMLButtonElement>(".pr-tab"));
-      const open = (tab: HTMLButtonElement, focusPanel = false) => {
-        tabs.forEach((t) => {
-          const on = t === tab;
-          t.setAttribute("aria-expanded", String(on));
-          const panel = document.getElementById(t.getAttribute("aria-controls")!);
-          if (panel) on ? panel.setAttribute("data-open", "") : panel.removeAttribute("data-open");
-        });
-        if (focusPanel && matchMedia("(max-width: 900px)").matches) tab.scrollIntoView({ block: "nearest", behavior: "smooth" });
-      };
-      tabs.forEach((t) => t.addEventListener("click", () => open(t, true)));
-      box.classList.add("is-js");
-    });
-  </script>
 </Base>
 
 <style>
-  /* hero */
-  .hero { padding: 88px 0 56px; overflow: hidden; }
-  .hero-copy { position: relative; max-width: 860px; }
-  .hero .dl-h1 { font-size: clamp(40px, 6.6vw, 76px); }
-  .float { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; pointer-events: none; }
-  .float li { position: absolute; padding: 10px; border-radius: 22px; background: color-mix(in srgb, var(--card) 80%, transparent); border: 1px solid var(--line); box-shadow: 0 30px 50px -24px color-mix(in srgb, var(--c) 70%, transparent); animation: bob 7s ease-in-out infinite; }
-  .float img { display: block; border-radius: 15px; }
-  .float .f0 { left: 6%; top: 16%; transform: rotate(-10deg); }
-  .float .f1 { left: 13%; top: 48%; transform: rotate(6deg); animation-delay: -1s; }
-  .float .f2 { left: 4%; top: 74%; transform: rotate(-4deg); animation-delay: -2s; }
-  .float .f3 { left: 18%; top: 82%; transform: rotate(9deg); scale: 0.75; animation-delay: -3s; }
-  .float .f4 { right: 6%; top: 14%; transform: rotate(10deg); animation-delay: -4s; }
-  .float .f5 { right: 14%; top: 44%; transform: rotate(-7deg); animation-delay: -5s; }
-  .float .f6 { right: 4%; top: 68%; transform: rotate(5deg); animation-delay: -6s; }
-  .float .f7 { right: 18%; top: 82%; transform: rotate(-9deg); scale: 0.75; animation-delay: -2.5s; }
-  .float .f8 { left: 22%; top: 8%; transform: rotate(4deg); scale: 0.7; animation-delay: -4.5s; }
-  @keyframes bob { 50% { translate: 0 -10px; } }
-  @media (prefers-reduced-motion: reduce) { .float li { animation: none; } }
-  .scroll { position: relative; display: grid; place-items: center; width: 30px; height: 46px; margin: 48px auto 0; border-radius: 999px; border: 1.5px solid var(--line-2); color: var(--muted); text-decoration: none; font-size: 14px; }
-  .scroll span { animation: bob 2.4s ease-in-out infinite; }
+  .icons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); }
+  .icons a { display: grid; justify-items: center; align-content: center; gap: 10px; height: 100%; box-sizing: border-box; padding: 22px 4px; background: var(--card); color: var(--text); font: 500 12px/1.2 var(--font); text-decoration: none; }
+  .icons a:hover { background: var(--card-2); color: var(--ink); }
+  .icons a:focus-visible { outline-offset: -3px; }
+  .icons img { border-radius: 13px; }
+  .icons li:last-child:nth-child(4n + 1) { grid-column: 1 / -1; }
 
-  /* product strip: an endless marquee (two identical lists sliding by half the track) */
-  .strip { overflow: hidden; border-block: 1px solid var(--line); background: var(--bg-2); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-  .strip-track { display: flex; width: max-content; animation: strip 40s linear infinite; }
-  .strip:hover .strip-track, .strip:focus-within .strip-track { animation-play-state: paused; }
-  .strip ul { list-style: none; margin: 0; padding: 18px 0; display: flex; gap: 12px; padding-right: 12px; }
-  .strip li { flex: none; }
-  .strip a { display: flex; align-items: center; gap: 12px; padding: 8px 18px 8px 8px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); text-decoration: none; white-space: nowrap; transition: border-color 0.2s, transform 0.2s; }
-  .strip a:hover { border-color: color-mix(in srgb, var(--c) 55%, transparent); transform: translateY(-2px); }
-  .strip img { border-radius: 9px; }
-  .strip b { display: block; color: var(--ink); font-size: 15px; line-height: 1.2; }
-  .strip small { display: block; font-size: 12.5px; color: var(--muted); }
-  @keyframes strip { to { transform: translateX(-50%); } }
-  @media (prefers-reduced-motion: reduce) {
-    .strip-track { animation: none; width: auto; justify-content: center; flex-wrap: wrap; }
-    .strip ul[aria-hidden] { display: none; }
-    .strip ul { flex-wrap: wrap; justify-content: center; padding-inline: 16px; }
-  }
+  .pr { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .pr > li { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+  .pr-shot { display: block; border-bottom: 1px solid var(--line); background: var(--card-2); }
+  .pr-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; }
+  .pr-copy { display: flex; flex-direction: column; flex: 1; padding: 22px 24px 24px; }
+  .pr-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .pr-top img { border-radius: 11px; }
+  .pr-top h3 { font-size: 26px; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; text-transform: uppercase; }
+  .pr-top small { margin-left: auto; font-size: 13.5px; color: var(--muted); text-align: right; }
+  .pr-copy p { margin: 10px 0 0; font-size: 15px; }
+  .pr-copy .pr-tag { margin-top: 18px; color: var(--ink); font-size: 18px; font-weight: 600; line-height: 1.3; }
+  .pr-copy .dl-mono { margin-top: 16px; text-transform: none; }
+  .pr-pts { list-style: none; margin: 18px 0 auto; padding: 0; color: var(--ink); font-size: 14.5px; }
+  .pr-pts li { padding: 8px 0; border-top: 1px solid var(--line); }
+  .pr-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 18px; }
 
-  /* product showcase */
-  .pr {
-    position: relative; margin-top: 56px; display: grid; grid-template-columns: 340px 1fr; grid-auto-rows: min-content; column-gap: 28px; row-gap: 6px;
-    padding: 18px; border-radius: 28px; border: 1px solid var(--line); background:
-      radial-gradient(60% 50% at 85% 10%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 70%),
-      linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 48px 48px,
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 48px 48px, var(--card);
-  }
-  .pr-item { display: contents; }
-  .pr-tab {
-    grid-column: 1; display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border-radius: 16px; border: 1px solid transparent;
-    background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background 0.2s, border-color 0.2s;
-  }
-  .pr-tab:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
-  .pr-tab[aria-expanded="true"] { background: var(--bg); border-color: var(--accent-line); box-shadow: 0 16px 30px -20px var(--accent); }
-  .pr-n { width: 22px; flex: none; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); }
-  .pr-tab[aria-expanded="true"] .pr-n { color: var(--accent-hi); }
-  .pr-tab img { border-radius: 10px; flex: none; }
-  .pr-name { display: grid; line-height: 1.25; flex: 1; }
-  .pr-name b { color: var(--ink); font-size: 16px; }
-  .pr-name small { color: var(--muted); font-size: 13px; }
-  .pr-plus { position: relative; width: 26px; height: 26px; flex: none; border-radius: 50%; background: var(--accent-soft); opacity: 0; transition: opacity 0.2s; }
-  .pr-plus::before { content: "→"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; color: var(--accent-hi); }
-  .pr-tab[aria-expanded="true"] .pr-plus { opacity: 1; }
-  .pr-panel { grid-column: 2; grid-row: 1 / span 13; display: grid; grid-template-rows: auto 1fr; gap: 24px; padding: 18px 10px 10px; }
-  .is-js .pr-panel:not([data-open]) { display: none; }
-  .pr-panel[data-open] { animation: fade 0.35s ease; }
-  @keyframes fade { from { opacity: 0; transform: translateY(8px); } }
-  .pr-copy { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-content: start; }
-  .pr-tag { grid-column: 1 / -1; margin: 0; color: var(--ink); font-size: clamp(22px, 2.4vw, 30px); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
-  .pr-text { grid-column: 1; margin: 12px 0 0; font-size: 15.5px; }
-  .pr-pts { grid-column: 2; grid-row: 2 / span 3; margin-top: 14px; font-size: 15px; gap: 10px; }
-  .pr-k { grid-column: 1; margin: 18px 0 8px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
-  .pr-copy .dl-chips { grid-column: 1; }
-  .pr-copy .dl-chips li { font-size: 12.5px; padding: 4px 11px; }
-  .pr-copy .ver { border-color: var(--accent-line); color: var(--accent-hi); }
-  .pr-cta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 22px; }
-  .pr-star { font-size: 14.5px; font-weight: 600; color: var(--text); text-decoration: none; }
-  .pr-star:hover { color: var(--ink); }
-  .pr-shot { display: block; align-self: end; }
-  .pr-shot .dl-shot { display: block; }
-  .pr-shot img { aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; }
-  .pr-art { display: grid; place-items: center; aspect-ratio: 16 / 9; background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--accent) 45%, var(--card)), var(--card) 70%); }
-  .pr-shot .pr-art img { width: 112px; height: 112px; aspect-ratio: 1; border-radius: 28px; box-shadow: 0 30px 60px -20px var(--accent); }
+  .sup-h { margin: 18px 0 0; color: var(--ink); font-size: 20px; font-weight: 600; line-height: 1.3; }
+  .star-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; border-top: 1px solid var(--line-2); }
+  .star-list a { display: flex; align-items: center; gap: 10px; min-height: 52px; border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 500; font-size: 14.5px; text-decoration: none; }
+  .star-list a:hover { border-color: var(--ink); }
+  .star-list img { border-radius: 6px; }
+  .star-list span[aria-hidden] { margin-left: auto; }
 
-  /* why: numbered steps joined by a dashed line */
-  .why { list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; position: relative; }
-  .why::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 31px; border-top: 1.5px dashed var(--line-2); }
-  .why li { position: relative; display: grid; justify-items: center; gap: 22px; text-align: center; }
-  .why-node { position: relative; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-2); border: 1.5px solid var(--accent-line); box-shadow: 0 0 0 6px var(--bg-2); color: var(--accent-hi); }
-  .why-node svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .why-node b { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11.5px; background: var(--ink); color: var(--bg); }
-  .why-card { align-self: stretch; padding: 24px 22px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); }
-  .why-card small { font-size: 11.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-hi); }
-  .why-card h3 { margin-top: 8px; font-size: 18.5px; }
-  .why-card p { margin: 10px 0 0; font-size: 14.5px; }
-
-  /* support */
-  .support { display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; }
-  .support-copy { padding: 44px; border-radius: 24px; }
-  .support-k { margin: 0 0 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.75); }
-  .support-copy h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; }
-  .support-copy > p:not(.support-k) { margin: 16px 0 28px; color: rgba(255, 255, 255, 0.85); font-size: 17px; }
-  .support-stars { padding: 32px; border-radius: 24px; }
-  .star-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .star-list a { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-weight: 600; font-size: 14px; text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
-  .star-list a:hover { border-color: var(--c); transform: translateY(-2px); }
-  .star-list img { border-radius: 7px; }
-  .star-list .s { margin-left: auto; color: #f5a524; }
-
-  @media (max-width: 1240px) { .float { display: none; } }
-  @media (max-width: 1060px) {
-    .why { grid-template-columns: 1fr 1fr; row-gap: 40px; }
-    .why::before { display: none; }
-  }
-  @media (max-width: 900px) {
-    .pr { grid-template-columns: 1fr; padding: 10px; }
-    .pr-panel { grid-column: 1; grid-row: auto; padding: 8px 8px 22px; }
-    .pr-tab .pr-plus { opacity: 1; }
-    .pr-plus::before { content: "+"; font-size: 16px; }
-    .pr-tab[aria-expanded="true"] .pr-plus::before { content: "−"; }
-    .pr-copy { grid-template-columns: 1fr; }
-    .pr-pts, .pr-text, .pr-k, .pr-copy .dl-chips { grid-column: 1; grid-row: auto; }
-    .support { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 640px) {
-    .hero { padding: 56px 0 40px; }
-    .why, .star-list { grid-template-columns: 1fr; }
-    .support-copy, .support-stars { padding: 24px; }
+  @media (max-width: 760px) { .pr { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .pr-copy { padding: 18px; }
+    .icons { grid-template-columns: repeat(3, 1fr); }
+    .icons li:last-child:nth-child(4n + 1) { grid-column: auto; }
+    .icons li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+    .star-list { grid-template-columns: 1fr; }
   }
 </style>

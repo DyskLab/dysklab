@@ -1,17 +1,16 @@
 ---
 /*
-  DyskLink product page. Look: device-ecosystem keynote — near-black navy, teal signal
-  glow, Sora headlines, a Mac and a phone joined by pulsing rings. Downloads for the
-  computer (Mac, Windows; Linux builds exist but are hidden for now) and for the phone (Android), because the phone features
-  need both apps.
+  DyskLink product page. Downloads for the computer (Mac, Windows; Linux builds exist but are
+  hidden for now) and for the phone (Android), because the phone features need both apps.
   Every feature has a picture: a real screenshot (rendered by the Mac app's --snapshot
   mode, in /images/products/dysklink/f/) or a small HTML/CSS scene from LinkIllo.
 */
-import Base from "../layouts/Base.astro";
+import Base from "../layouts/Site.astro";
+import Hero from "../components/Hero.astro";
 import ProductBar from "../components/ProductBar.astro";
 import ProductFooter from "../components/ProductFooter.astro";
 import Privacy from "../components/Privacy.astro";
-import Faq from "../components/Faq.astro";
+import Faq from "../components/SiteFaq.astro";
 import Support from "../components/Support.astro";
 import LinkIllo from "../components/LinkIllo.astro";
 import { ui, type Lang } from "../i18n";
@@ -137,11 +136,11 @@ const solo: Item[] = [
 
 /* ---------- Mac ---------- */
 const tools = [
-  { t: "Clipboard History", k: ["⌃", "⌘", "V"], src: img("mac-03-clipboard-history"), w: 810, h: 690,
+  { t: "Clipboard History", k: ["⌃", "⌘", "V"], src: img("mac-03-clipboard-history"), w: 1080, h: 920,
     d: t("Riwayat salinan hingga 5000 item atau tanpa batas, tempel langsung dengan Control + Option + 1 sampai 9, salin teks dari bagian layar dengan Control + Command + O, impor dari Ditto dan CopyQ. Password diabaikan.", "Keeps up to 5000 copies or everything, pastes the newest directly with Control + Option + 1 to 9, copies text from part of the screen with Control + Command + O, and imports from Ditto and CopyQ. Passwords are skipped.") },
-  { t: "Notch", k: [], src: img("mac-04-notch"), w: 876, h: 285,
+  { t: "Notch", k: [], src: img("mac-04-notch"), w: 1200, h: 386,
     d: t("Kontrol musik dengan lirik opsional, Pomodoro, todo, pengingat minum, waktu salat, cuaca, baterai Mac dan HP, rak file, salinan terbaru, catatan cepat, dan notifikasi HP.", "Music controls with optional lyrics, Pomodoro, todo, a water reminder, prayer times, weather, Mac and phone batteries, a file shelf, recent copies, a quick note, and phone notifications.") },
-  { t: "Window Previews", k: ["⌥", "Tab"], src: img("mac-05-window-previews"), w: 843, h: 402,
+  { t: "Window Previews", k: ["⌥", "Tab"], src: img("mac-05-window-previews"), w: 1124, h: 536,
     d: t("Arahkan ke ikon Dock untuk melihat, memfokuskan, meminimalkan, atau menutup jendelanya. Option + Tab berpindah antarjendela, dengan tampilan Liquid Glass.", "Point at a Dock icon to see, focus, minimize, or close its windows. Option + Tab switches between windows, with an optional Liquid Glass look.") },
 ];
 const notch = [
@@ -171,7 +170,7 @@ const care: Item[] = [
 ];
 
 /* ---------- Privacy & FAQ (facts from the two READMEs and the source) ---------- */
-const a = (u: string, label: string) => `<a href="${u}" target="_blank" rel="noopener">${label}<span class="sr-only">${nt}</span></a>`;
+const a = (u: string, label: string) => `<a href="${u}" target="_blank" rel="noopener">${label}<span class="sr">${nt}</span></a>`;
 const privacy = {
   summary: t("Tidak ada server di tengah.", "No server in the middle."),
   items: [
@@ -224,11 +223,8 @@ const faq = [
   path={Astro.url.pathname}
   ogImage="/images/products/dysklink/og.jpg"
   ogTitle={t("DyskLink: komputer dan Android, satu jaringan", "DyskLink: computer and Android, one network")}
-  fonts="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
-  theme="dark"
-  themeColor="#05080c"
 >
-  <div class="lk" id="top">
+  <div id="top">
     <ProductBar
       lang={lang}
       repo="DyskLab/dysklink-mac"
@@ -245,53 +241,42 @@ const faq = [
     />
 
     <main>
-      <header class="hero">
-        <div class="wrap">
-          <p class="early"><span></span>{t("Tahap awal pengembangan", "Early development")}</p>
-          <h1>{t("Komputer dan Android,", "Computer and Android,")}<br /><span class="glow">{t("satu jaringan.", "one network.")}</span></h1>
-          <p class="lede">
-            {t(
-              "DyskLink menghubungkan HP Android dengan Mac atau Windows lewat Wi-Fi lokal. Tanpa cloud, tanpa akun. File, clipboard, notifikasi, sampai layar HP, langsung dari satu perangkat ke perangkat lain.",
-              "DyskLink connects your Android phone to a Mac or Windows computer over local Wi-Fi. No cloud, no account. Files, clipboard, notifications, even the phone's screen, straight from one device to the other.",
-            )}
-          </p>
-          <div class="cta">
-            <a class="btn btn-teal" href={macDl.url} download={macDl.file ?? undefined}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5a4.3 4.3 0 0 0-3.4-1.8c-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8a4.5 4.5 0 0 0-3.8 2.3c-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3s1.6-.7 3-.7 1.8.7 3 .7 2-1.1 2.8-2.3a9.8 9.8 0 0 0 1.3-2.6 4 4 0 0 1-2.5-3.7ZM14.2 5.8A4 4 0 0 0 15.1 3a4.1 4.1 0 0 0-2.7 1.4 3.8 3.8 0 0 0-1 2.7 3.4 3.4 0 0 0 2.8-1.3Z" /></svg>
-              {t("Unduh untuk Mac", "Download for Mac")}
-            </a>
-            <a class="btn btn-dim" href={winDl.url} download={winDl.file ?? undefined}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM11.5 4.3L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z" /></svg>
-              {t("Unduh untuk Windows", "Download for Windows")}
-            </a>
-            <a class="btn btn-dim" href={androidDl.url} download={androidDl.file ?? undefined}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9h10v8a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V9Zm0-1a5 5 0 0 1 10 0H7Zm3-2.5h.01M14 5.5h.01M4.5 10v5M19.5 10v5M9.5 18v3M14.5 18v3M8 3l1.2 2M16 3l-1.2 2" /></svg>
-              {t("Unduh untuk Android", "Download for Android")}
-            </a>
-          </div>
-          <p class="req">
-            {macDl.version && <>Mac {macDl.version} · </>}{winDl.version && <>Windows {winDl.version} · </>}{androidDl.version && <>Android {androidDl.version} · </>}macOS 15+ Apple Silicon · Windows 10/11 · Android 8+ · {t("Gratis, MIT License", "Free, MIT License")} ·
-            <a href={`${mac}/releases`} target="_blank" rel="noopener">{t("rilis Mac", "Mac releases")}<span class="sr">{nt}</span></a> ·
-            <a href={`${desktop}/releases`} target="_blank" rel="noopener">{t("rilis Windows", "Windows releases")}<span class="sr">{nt}</span></a>
-          </p>
-
-          <div class="devices dl-reveal" aria-hidden="true">
-            <div class="rings"><i></i><i></i><i></i></div>
-            <div class="laptop">
-              <div class="laptop-screen"><img src={img("mac-02-notifications")} width="1470" height="1200" alt="" fetchpriority="high" /></div>
-              <div class="laptop-base"></div>
-            </div>
-            <div class="phone"><img src={img("android-01-home")} width="1080" height="2400" alt="" /></div>
-          </div>
+      <Hero
+        mark={["Dysk", "Link"]}
+        h1={t("Komputer dan Android, satu jaringan.", "Computer and Android, one network.")}
+        lede={t(
+          "DyskLink menghubungkan HP Android dengan Mac atau Windows lewat Wi-Fi lokal. Tanpa cloud, tanpa akun. File, clipboard, notifikasi, sampai layar HP, langsung dari satu perangkat ke perangkat lain.",
+          "DyskLink connects your Android phone to a Mac or Windows computer over local Wi-Fi. No cloud, no account. Files, clipboard, notifications, even the phone's screen, straight from one device to the other.",
+        )}
+        shot={{ src: img("showcase"), alt: t("DyskLink di Mac dan Windows, dengan musik di notch", "DyskLink on a Mac and on Windows, with music in the notch"), width: 1600, height: 900 }}
+        facts={["macOS 15+ Apple Silicon", "Windows 10/11", "Android 8+", t("Gratis, MIT License", "Free, MIT License")]}
+        cap={t("Mac dan Windows", "Mac and Windows")}
+        tag={t("Tahap awal", "Early development")}
+      >
+        <div class="dl-actions">
+          <a class="dl-btn dl-btn-primary" href={macDl.url} download={macDl.file ?? undefined}>
+            {t("Unduh untuk Mac", "Download for Mac")}
+          </a>
+          <a class="dl-btn dl-btn-ghost" href={winDl.url} download={winDl.file ?? undefined}>
+            {t("Unduh untuk Windows", "Download for Windows")}
+          </a>
+          <a class="dl-btn dl-btn-ghost" href={androidDl.url} download={androidDl.file ?? undefined}>
+            {t("Unduh untuk Android", "Download for Android")}
+          </a>
         </div>
-      </header>
+        <p class="hr-note">
+          {macDl.version && <>Mac {macDl.version} · </>}{winDl.version && <>Windows {winDl.version} · </>}{androidDl.version && <>Android {androidDl.version} · </>}
+          <a href={`${mac}/releases`} target="_blank" rel="noopener">{t("rilis Mac", "Mac releases")}<span class="sr">{nt}</span></a>{" · "}
+          <a href={`${desktop}/releases`} target="_blank" rel="noopener">{t("rilis Windows", "Windows releases")}<span class="sr">{nt}</span></a>
+        </p>
+      </Hero>
 
-      <section id="hp" class="sec">
-        <div class="wrap">
-          <div class="head dl-reveal">
-            <p class="kick">{t("Bersama HP", "With your phone")}</p>
-            <h2>{t("Semua yang ada di HP,", "Everything on your phone,")}<br />{t("terasa dekat di Mac.", "close at hand on the Mac.")}</h2>
-            <p class="body">{t(
+      <section id="hp" class="dl-sec">
+        <div class="dl-wrap">
+          <div class="dl-head dl-reveal">
+            <p class="dl-label">{t("Bersama HP", "With your phone")}</p>
+            <h2 class="dl-h2">{t("Semua yang ada di HP,", "Everything on your phone,")} {t("terasa dekat di Mac.", "close at hand on the Mac.")}</h2>
+            <p class="dl-sub">{t(
               "Butuh dua aplikasi: DyskLink untuk komputer (Mac atau Windows) dan DyskLink untuk Android. Data, layar, dan kontrol HP mati sampai Anda menyalakannya dari HP.",
               "You need two apps: DyskLink for your computer (Mac or Windows) and DyskLink for Android. Phone data, screen, and control stay off until you turn them on from the phone.",
             )}</p>
@@ -306,9 +291,9 @@ const faq = [
               </div>
               <ul class="grid">
                 {g.items.map((p) => (
-                  <li class="card card-art dl-reveal">
+                  <li class="dl-card card-art dl-reveal">
                     <div class={`art art-${p.fit ?? "il"}`}>{p.src ? <img src={p.src} alt="" loading="lazy" decoding="async" /> : <LinkIllo kind={p.il!} lang={lang} />}</div>
-                    <h3><span class="ic ic-sm"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={p.i} /></span>{p.t}</h3>
+                    <h3>{p.t}</h3>
                     <p>{p.d}</p>
                   </li>
                 ))}
@@ -318,12 +303,12 @@ const faq = [
 
           <div class="work dl-reveal">
             <div class="work-head">
-              <p class="kick">{t("HP jadi alat kerja", "Your phone as a work tool")}</p>
+              <p class="dl-mono">{t("HP jadi alat kerja", "Your phone as a work tool")}</p>
               <h3>{t("Delapan cara HP membantu Anda di depan Mac.", "Eight ways your phone helps at the Mac.")}</h3>
             </div>
             <ul class="work-list">
               {workTools.map((w) => (
-                <li class="card card-art"><div class="art art-il"><LinkIllo kind={w.il!} lang={lang} /></div><h4>{w.t}</h4><p>{w.d}</p></li>
+                <li class="dl-card card-art"><div class="art art-il"><LinkIllo kind={w.il!} lang={lang} /></div><h4>{w.t}</h4><p>{w.d}</p></li>
               ))}
             </ul>
           </div>
@@ -331,41 +316,40 @@ const faq = [
           <div class="wid dl-reveal" id="widget">
             <div class="wid-art"><LinkIllo kind="widgets" lang={lang} /></div>
             <div class="wid-copy">
-              <p class="kick">{t("Di layar utama HP", "On your home screen")}</p>
+              <p class="dl-mono">{t("Di layar utama HP", "On your home screen")}</p>
               <h3>{t("Widget dan tile, satu ketukan dari Mac.", "Widgets and tiles, one tap from the Mac.")}</h3>
               <p>{t(
                 "Todo bisa dicentang langsung, Pomodoro menghitung mundur di layar utama, dan widget Tombol memuat hingga empat aksi: kirim clipboard, kunci Mac, Keep Awake, bunyikan Mac, play/pause, touchpad, terminal, perintah, atau Stream Deck. Mengikuti mode terang dan gelap, dan warna wallpaper di Android 12+.",
                 "Tick todos right there, watch the Pomodoro count down on the home screen, and put up to four actions on the Buttons widget: send clipboard, lock Mac, Keep Awake, ring Mac, play/pause, touchpad, terminal, commands, or Stream Deck. They follow light and dark mode, and the wallpaper colors on Android 12+.",
               )}</p>
-              <ul class="chips">{widgets.map((w) => <li>{w}</li>)}</ul>
+              <ul class="dl-chips">{widgets.map((w) => <li>{w}</li>)}</ul>
               <div class="wid-tiles"><LinkIllo kind="tiles" lang={lang} /><p>{t("Tile Quick Settings: kirim clipboard, kunci Mac, dan Keep Awake.", "Quick Settings tiles: send clipboard, lock Mac, and Keep Awake.")}</p></div>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="tanpa-mac" class="sec sec-solo">
-        <div class="wrap solo">
+      <section id="tanpa-mac" class="dl-sec dl-dark">
+        <div class="dl-wrap solo">
           <div class="solo-copy dl-reveal">
-            <p class="kick">{t("Di HP, tanpa Mac", "On the phone, no Mac needed")}</p>
-            <h2>{t("Tetap berguna", "Still useful")}<br />{t("walau Mac jauh.", "when the Mac is away.")}</h2>
-            <p class="body" set:html={t("Tab <b>Tools</b> di aplikasi Android berisi alat yang berjalan sendiri di HP.", "The <b>Tools</b> tab in the Android app holds tools that run on the phone alone.")} />
-            <div class="solo-phone" aria-hidden="true"><img src={img("android-02-pairing")} width="1080" height="2400" alt="" loading="lazy" /></div>
+            <p class="dl-label">{t("Di HP, tanpa Mac", "On the phone, no Mac needed")}</p>
+            <h2 class="dl-h2">{t("Tetap berguna", "Still useful")} {t("walau Mac jauh.", "when the Mac is away.")}</h2>
+            <p class="dl-sub" set:html={t("Tab <b>Tools</b> di aplikasi Android berisi alat yang berjalan sendiri di HP.", "The <b>Tools</b> tab in the Android app holds tools that run on the phone alone.")} />
           </div>
           <ul class="solo-list">
             {solo.map((s) => (
-              <li class="card solo-item dl-reveal"><div class="art art-il"><LinkIllo kind={s.il!} lang={lang} /></div><div><h3>{s.t}</h3><p>{s.d}</p></div></li>
+              <li class="dl-card solo-item dl-reveal"><div class="art art-il"><LinkIllo kind={s.il!} lang={lang} /></div><div><h3>{s.t}</h3><p>{s.d}</p></div></li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section id="mac" class="sec sec-mac">
-        <div class="wrap">
-          <div class="head dl-reveal">
-            <p class="kick">{t("Alat tambahan untuk Mac", "Extra tools for the Mac")}</p>
-            <h2>{t("Bonus untuk Mac Anda,", "A bonus for your Mac,")}<br />{t("bahkan tanpa HP.", "even without a phone.")}</h2>
-            <p class="body" set:html={t("Buka <b>Advanced</b> di bawah sidebar. Setiap alat mati sampai Anda menyalakannya.", "Open <b>Advanced</b> at the bottom of the sidebar. Every tool stays off until you turn it on.")} />
+      <section id="mac" class="dl-sec dl-alt">
+        <div class="dl-wrap">
+          <div class="dl-head dl-reveal">
+            <p class="dl-label">{t("Alat tambahan untuk Mac", "Extra tools for the Mac")}</p>
+            <h2 class="dl-h2">{t("Bonus untuk Mac Anda,", "A bonus for your Mac,")} {t("bahkan tanpa HP.", "even without a phone.")}</h2>
+            <p class="dl-sub" set:html={t("Buka <b>Advanced</b> di bawah sidebar. Setiap alat mati sampai Anda menyalakannya.", "Open <b>Advanced</b> at the bottom of the sidebar. Every tool stays off until you turn it on.")} />
           </div>
           <div class="tools">
             {tools.map((x, i) => (
@@ -377,24 +361,24 @@ const faq = [
             ))}
           </div>
           <div class="notch-gal dl-reveal">
-            <p class="kick">{t("Isi Notch", "Inside the notch")}</p>
+            <p class="dl-mono">{t("Isi Notch", "Inside the notch")}</p>
             <ul>
               {notch.map((n) => (
-                <li><img src={f(n.n)} width="899" height="339" alt={`Notch: ${n.t}`} loading="lazy" decoding="async" /><span>{n.t}</span></li>
+                <li><img src={f(n.n)} width="1200" height="386" alt={`Notch: ${n.t}`} loading="lazy" decoding="async" /><span>{n.t}</span></li>
               ))}
             </ul>
           </div>
           <div class="island-gal dl-reveal">
-            <p class="kick">{t("Island di Windows", "The Island on Windows")}</p>
+            <p class="dl-mono">{t("Island di Windows", "The Island on Windows")}</p>
             <div class="island-grid">
-              <figure class="island-big"><img src={img("desktop-03-island-music")} width="1600" height="589" alt={`Island: ${t("Musik", "Music")}`} loading="lazy" decoding="async" /><figcaption>{t("Musik", "Music")}</figcaption></figure>
-              <figure><img src={img("desktop-01-island-resting")} width="1600" height="252" alt={`Island: ${t("Diam", "Resting")}`} loading="lazy" decoding="async" /><figcaption>{t("Diam", "Resting")}</figcaption></figure>
-              <figure><img src={img("desktop-02-island-live")} width="1600" height="252" alt={`Island: ${t("Aktivitas langsung", "Live activity")}`} loading="lazy" decoding="async" /><figcaption>{t("Aktivitas langsung", "Live activity")}</figcaption></figure>
+              <figure class="island-big"><img src={img("desktop-03-island-music")} width="760" height="260" alt={`Island: ${t("Musik", "Music")}`} loading="lazy" decoding="async" /><figcaption>{t("Musik", "Music")}</figcaption></figure>
+              <figure><img src={img("desktop-01-island-focus")} width="560" height="88" alt={`Island: ${t("Fokus", "Focus")}`} loading="lazy" decoding="async" /><figcaption>{t("Fokus", "Focus")}</figcaption></figure>
+              <figure><img src={img("desktop-02-island-focus-open")} width="720" height="244" alt={`Island: ${t("Fokus, dibuka", "Focus, opened")}`} loading="lazy" decoding="async" /><figcaption>{t("Fokus, dibuka", "Focus, opened")}</figcaption></figure>
             </div>
           </div>
           <ul class="tgrid">
             {moreTools.map((x) => (
-              <li class="card card-art dl-reveal">
+              <li class="dl-card card-art dl-reveal">
                 <div class={`art art-${x.fit ?? "il"}`}>{x.src ? <img src={x.src} alt={`${shot}: ${x.t}`} loading="lazy" decoding="async" /> : <LinkIllo kind={x.il!} lang={lang} />}</div>
                 <h3>{x.t}</h3>
                 {x.k && <span class="keys">{x.k.map((k) => <kbd>{k}</kbd>)}</span>}
@@ -406,7 +390,7 @@ const faq = [
           <div class="care dl-reveal">
             <div class="care-head">
               <div>
-                <p class="kick">Mac care</p>
+                <p class="dl-mono">Mac care</p>
                 <h3>{t("Rapikan Mac dan rawat baterainya.", "Tidy your Mac and look after its battery.")}</h3>
               </div>
               <p>{t(
@@ -428,7 +412,7 @@ const faq = [
             )} />
           </div>
 
-          <div class="card upd dl-reveal">
+          <div class="dl-card upd dl-reveal">
             <div class="art art-il"><LinkIllo kind="update" lang={lang} /></div>
             <div>
               <h3>{t("Update sekali klik", "One-click updates")}</h3>
@@ -441,14 +425,14 @@ const faq = [
         </div>
       </section>
 
-      <section id="unduh" class="sec sec-dl">
-        <div class="wrap">
-          <div class="head center dl-reveal">
-            <p class="kick">{t("Unduh", "Download")}</p>
-            <h2>{t("Siap dalam tiga langkah.", "Ready in three steps.")}</h2>
+      <section id="unduh" class="dl-sec">
+        <div class="dl-wrap">
+          <div class="dl-head dl-reveal">
+            <p class="dl-label">{t("Unduh", "Download")}</p>
+            <h2 class="dl-h2">{t("Siap dalam tiga langkah.", "Ready in three steps.")}</h2>
           </div>
           <ol class="steps">
-            <li class="card dl-reveal">
+            <li class="dl-card dl-reveal">
               <span class="num">1</span>
               <h3>{t("Pasang di komputer", "Install on the computer")}</h3>
               <p set:html={t(
@@ -456,17 +440,17 @@ const faq = [
                 "<b>Mac:</b> unzip it, move it to Applications, then allow it under <b>Privacy &amp; Security › Open Anyway</b>.<br><b>Windows:</b> run the <code>.msi</code> or the setup <code>.exe</code>. If a warning appears, choose <b>More info › Run anyway</b>.",
               )} />
               <span class="dls">
-                <a href={macDl.url} download={macDl.file ?? undefined}>macOS →</a>
-                <a href={winDl.url} download={winDl.file ?? undefined}>Windows →</a>
+                <a href={macDl.url} download={macDl.file ?? undefined}>macOS</a>
+                <a href={winDl.url} download={winDl.file ?? undefined}>Windows</a>
               </span>
             </li>
-            <li class="card dl-reveal">
+            <li class="dl-card dl-reveal">
               <span class="num">2</span>
               <h3>{t("Pasang di Android", "Install on Android")}</h3>
               <p>{t("Unduh APK dari rilis terbaru, buka di HP, lalu izinkan pemasangan dari sumber itu.", "Download the APK from the latest release, open it on the phone, and allow installing from that source.")}</p>
-              <a href={androidDl.url} download={androidDl.file ?? undefined}>{t("Unduh", "Download")} {androidDl.file ?? "APK"} →</a>
+              <a href={androidDl.url} download={androidDl.file ?? undefined}>{t("Unduh", "Download")} {androidDl.file ?? "APK"}</a>
             </li>
-            <li class="card dl-reveal">
+            <li class="dl-card dl-reveal">
               <span class="num">3</span>
               <h3>{t("Pasangkan", "Pair them")}</h3>
               <p>{t("Buka keduanya di jaringan yang sama dan ketik kode 6 digit dari komputer di HP. Setelah itu tersambung sendiri.", "Open both on the same network and type the 6-digit code from the computer into the phone. After that they connect by themselves.")}</p>
@@ -487,220 +471,114 @@ const faq = [
 
     <ProductFooter lang={lang} current="dysklink" />
   </div>
-  <script src="../scripts/reveal.js"></script>
 </Base>
 
 <style>
-  :global(body) { margin: 0; background: #05080c; }
-  .lk {
-    --bg: #05080c; --bg-2: #09111a; --card: rgba(255, 255, 255, 0.035); --line: rgba(255, 255, 255, 0.09); --fg: #eef7f4; --muted: #8fa3a0; --teal: #2dd4a7; --teal-2: #5eead4;
-    --pb-bg: var(--bg); --pb-fg: var(--fg); --pb-muted: var(--muted); --pb-line: var(--line); --pb-hover: rgba(255, 255, 255, 0.05);
-    --pb-btn-bg: var(--teal); --pb-btn-fg: #032119; --pb-radius: 999px; --pb-font: Inter, sans-serif;
-    --pf-line: var(--line); --pf-muted: var(--muted); --pf-fg: var(--fg); --pf-card: var(--card); --pf-hover: rgba(45, 212, 167, 0.45); --pf-radius: 16px;
-    background: var(--bg); color: var(--fg); font: 400 16px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden;
-  }
-  .wrap { width: min(1160px, calc(100% - 32px)); margin: 0 auto; }
-  .sr, .lk :global(.sr-only) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  h1, h2, h3 { margin: 0; font-family: Sora, Inter, sans-serif; letter-spacing: -0.035em; line-height: 1.05; }
-  code { font: 500 0.86em ui-monospace, Menlo, monospace; color: var(--teal-2); }
-  /* shared sections (Privacy, Faq, Support) in the page's type */
-  .lk :global(.pv h2), .lk :global(.fq h2), .lk :global(.sp h2) { font-family: Sora, Inter, sans-serif; letter-spacing: -0.035em; }
-  .lk :global(.pv) { padding: 110px 0 80px; }
 
-  .btn { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 999px; font-weight: 600; font-size: 15.5px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s, background 0.2s; }
-  .btn svg { width: 19px; height: 19px; fill: currentColor; }
-  .btn-dim svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .btn:hover { transform: translateY(-2px); }
-  .btn-teal { background: var(--teal); color: #032119; box-shadow: 0 0 0 6px rgba(45, 212, 167, 0.12), 0 18px 40px -12px rgba(45, 212, 167, 0.6); }
-  .btn-dim { background: rgba(255, 255, 255, 0.06); color: var(--fg); border: 1px solid var(--line); }
-  .btn-dim:hover { background: rgba(255, 255, 255, 0.1); }
+  /* the drawn illustrations follow the same rule as pictures: grey until pointed at */
+  .art-il, .wid-art, .wid-tiles { filter: grayscale(1); transition: filter 0.35s; }
+  :is(.art-il, .wid-art, .wid-tiles):hover, li:hover > .art-il { filter: none; }
+  li:hover > .art img { filter: none; }
 
-  .hero { position: relative; padding: 84px 0 40px; text-align: center; overflow: hidden; }
-  .hero::before { content: ""; position: absolute; left: 50%; top: -260px; width: 1100px; height: 800px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(45, 212, 167, 0.22), transparent 70%); pointer-events: none; }
-  .early { position: relative; display: inline-flex; align-items: center; gap: 9px; margin: 0; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(45, 212, 167, 0.3); background: rgba(45, 212, 167, 0.08); color: var(--teal-2); font-size: 13px; font-weight: 500; }
-  .early span { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 0 rgba(45, 212, 167, 0.7); animation: ping 2s infinite; }
-  @keyframes ping { 70% { box-shadow: 0 0 0 9px rgba(45, 212, 167, 0); } 100% { box-shadow: 0 0 0 0 rgba(45, 212, 167, 0); } }
-  h1 { position: relative; margin-top: 24px; font-size: clamp(44px, 7vw, 88px); font-weight: 700; }
-  .glow { background: linear-gradient(90deg, var(--teal), var(--teal-2), #a7f3d0); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .lede { position: relative; margin: 22px auto 0; max-width: 620px; font-size: 18.5px; color: var(--muted); }
-  .cta { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
-  .req { position: relative; z-index: 2; margin: 16px 0 0; font-size: 13.5px; color: var(--muted); }
-  .req a { color: var(--teal-2); }
-
-  .devices { position: relative; margin: 70px auto 0; max-width: 980px; height: 560px; pointer-events: none; }
-  .rings { position: absolute; left: 50%; top: 46%; width: 0; height: 0; }
-  .rings i { position: absolute; left: 50%; top: 50%; width: 360px; height: 360px; border-radius: 50%; border: 1px solid rgba(45, 212, 167, 0.35); transform: translate(-50%, -50%) scale(0.4); opacity: 0; animation: ring 4.5s ease-out infinite; }
-  .rings i:nth-child(2) { animation-delay: 1.5s; }
-  .rings i:nth-child(3) { animation-delay: 3s; }
-  @keyframes ring { 0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0.9; } 100% { transform: translate(-50%, -50%) scale(3); opacity: 0; } }
-  .laptop { position: absolute; left: 0; top: 0; width: 78%; }
-  .laptop-screen { padding: 12px 12px 14px; border-radius: 20px 20px 6px 6px; background: #0d1117; border: 1px solid #222a33; box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.04) inset; }
-  .laptop-screen img { width: 100%; height: 420px; object-fit: cover; object-position: top left; border-radius: 10px; display: block; }
-  .laptop-base { height: 16px; margin: 0 -5%; border-radius: 0 0 18px 18px; background: linear-gradient(#2a323c, #11161c); }
-  .phone { position: absolute; right: 2%; top: 70px; width: 230px; padding: 9px; border-radius: 38px; background: #0d1117; border: 1px solid #2a323c; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9), 0 0 60px -20px rgba(45, 212, 167, 0.35); }
-  .phone img { width: 100%; height: auto; display: block; border-radius: 30px; }
-
-  .sec { padding: 110px 0; }
-  .head { max-width: 700px; }
-  .head.center { margin: 0 auto; text-align: center; }
-  .kick { margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); }
-  h2 { font-size: clamp(32px, 4.4vw, 54px); font-weight: 700; }
-  .body { margin: 18px 0 0; font-size: 17.5px; color: var(--muted); }
-  .body :global(b) { color: var(--fg); }
-
-  /* feature groups */
   .grp { margin-top: 64px; scroll-margin-top: 80px; }
-  .grp-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
-  .grp-n { font: 600 13px Sora, sans-serif; color: var(--teal); }
-  .grp-head h3 { font-size: clamp(22px, 2.4vw, 28px); }
-  .grp-head p { margin: 0; color: var(--muted); font-size: 15px; }
-  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .card { padding: 24px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); transition: border-color 0.25s, background 0.25s; }
-  .card:hover { border-color: rgba(45, 212, 167, 0.4); background: rgba(45, 212, 167, 0.04); }
-  .ic { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: rgba(45, 212, 167, 0.12); color: var(--teal); margin-bottom: 18px; }
-  .ic svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .ic-sm { width: 30px; height: 30px; margin: 0; border-radius: 9px; flex: none; }
-  .ic-sm svg { width: 16px; height: 16px; }
-  .card h3 { font-size: 17.5px; letter-spacing: -0.02em; }
-  .card p { margin: 8px 0 0; font-size: 14.5px; color: var(--muted); }
-  .card-art { padding: 0 0 22px; overflow: hidden; }
-  .card-art h3, .card-art h4, .card-art p, .card-art .keys { margin-left: 22px; margin-right: 22px; }
-  .card-art h3 { display: flex; align-items: center; gap: 9px; margin-top: 18px; }
-  .art { height: 170px; border-bottom: 1px solid var(--line); background: #0b1016; overflow: hidden; }
-  .art img { width: 100%; height: 100%; display: block; }
+  .grp-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; padding: 16px 0 24px; border-top: 1px solid var(--line-2); }
+  .grp-n { font: 500 12px var(--mono); color: var(--muted); }
+  .grp-head h3, .work-head h3, .wid-copy h3, .care-head h3 { font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; letter-spacing: -0.02em; }
+  .grp-head p { margin: 0; font-size: 15px; }
+  .grid, .tgrid, .work-list, .steps, .care-grid, .solo-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .grid, .tgrid, .steps { grid-template-columns: repeat(3, 1fr); }
+  .card-art { overflow: hidden; padding-bottom: 20px; }
+  .card-art :is(h3, h4, p, .keys) { margin-left: 20px; margin-right: 20px; }
+  .card-art :is(h3, h4), .solo-item h3, .upd h3 { font-size: 17px; font-weight: 600; }
+  .card-art :is(h3, h4) { margin-top: 18px; }
+  .card-art p, .solo-item p, .upd p { margin-top: 6px; margin-bottom: 0; font-size: 14.5px; }
+  .art { height: 170px; overflow: hidden; border-bottom: 1px solid var(--line); background: #171717; }
+  .art img { display: block; width: 100%; height: 100%; box-sizing: border-box; }
   .art-cover img { object-fit: cover; object-position: top left; }
   .art-top img { object-fit: cover; object-position: top center; }
   .art-low img { object-fit: cover; object-position: center 72%; }
-  .art-contain img { object-fit: contain; padding: 12px; box-sizing: border-box; }
-  .art-notch { display: grid; place-items: center; padding: 0 14px; background: radial-gradient(80% 90% at 50% 0%, rgba(45, 212, 167, 0.14), transparent 70%), #0b1016; }
-  .art-notch img { width: 100%; height: auto; max-height: 128px; object-fit: contain; border-radius: 0 0 18px 18px; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.9); }
+  .art-contain img { object-fit: contain; padding: 12px; }
+  .art-notch { display: grid; place-items: center; padding: 0 14px; }
+  .art-notch img { height: auto; max-height: 128px; object-fit: contain; }
 
-  /* phone as a work tool */
-  .work { margin-top: 72px; padding: 40px; border-radius: 28px; background: linear-gradient(135deg, rgba(45, 212, 167, 0.12), rgba(45, 212, 167, 0.02)); border: 1px solid rgba(45, 212, 167, 0.25); }
-  .work-head h3 { font-size: clamp(24px, 2.6vw, 32px); }
-  .work-list { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  .work-list li { padding-bottom: 18px; }
-  .work-list h4 { margin: 16px 16px 0; font: 600 15.5px Sora, sans-serif; letter-spacing: -0.02em; }
-  .work-list p { margin: 6px 16px 0; font-size: 13.5px; }
+  .work, .care { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line-2); }
+  .work-head .dl-mono, .wid .dl-mono, .care .dl-mono { margin: 0 0 8px; }
+  .work-list { grid-template-columns: repeat(4, 1fr); margin-top: 24px; }
   .work-list .art { height: 140px; }
 
-  /* widgets band */
-  .wid { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; padding: 32px; border-radius: 28px; background: var(--card); border: 1px solid var(--line); }
-  .wid-art { height: 300px; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); }
+  .wid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 72px; }
+  .wid-art { height: 320px; border-radius: var(--radius); overflow: hidden; }
   .wid-art :global(.wg) { zoom: 1.25; width: 76%; }
-  .wid-copy h3 { font-size: clamp(22px, 2.4vw, 30px); }
-  .wid-copy > p { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
-  .chips { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .chips li { padding: 4px 11px; border-radius: 999px; font-size: 13px; color: var(--teal-2); background: rgba(45, 212, 167, 0.08); border: 1px solid rgba(45, 212, 167, 0.25); }
-  .wid-tiles { margin-top: 20px; display: grid; grid-template-columns: 220px 1fr; gap: 16px; align-items: center; }
-  .wid-tiles > :global(.il) { height: 112px; border-radius: 14px; border: 1px solid var(--line); }
-  .wid-tiles p { margin: 0; color: var(--muted); font-size: 14px; }
+  .wid-copy > p:not(.dl-mono) { margin: 12px 0 18px; font-size: 15px; }
+  .wid-tiles { display: grid; grid-template-columns: 220px 1fr; gap: 16px; align-items: center; margin-top: 20px; }
+  .wid-tiles > :global(.il) { height: 112px; border-radius: 12px; }
+  .wid-tiles p { margin: 0; font-size: 14px; }
 
-  /* no Mac needed */
-  .sec-solo { border-top: 1px solid var(--line); }
   .solo { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: start; }
   .solo-copy { position: sticky; top: 100px; }
-  .solo-phone { margin-top: 36px; width: 210px; padding: 8px; border-radius: 34px; background: #0d1117; border: 1px solid #2a323c; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9), 0 0 60px -20px rgba(45, 212, 167, 0.35); }
-  .solo-phone img { width: 100%; height: auto; display: block; border-radius: 27px; }
-  .solo-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-  .solo-item { display: grid; grid-template-columns: 230px 1fr; gap: 18px; align-items: center; padding: 10px; }
-  .solo-item .art { height: 140px; border: 0; border-radius: 12px; }
-  .solo-item h3 { font-size: 18px; }
-  .solo-item p { margin-top: 6px; }
+  .solo .dl-label { font-size: clamp(40px, 5.4vw, 72px); }
+  .solo-item { display: grid; grid-template-columns: 230px 1fr; gap: 20px; align-items: center; overflow: hidden; }
+  .solo-item .art { height: 140px; border: 0; }
+  .solo-item > div:last-child, .upd > div:last-child { padding: 16px 20px 16px 0; }
 
-  /* Mac */
-  .sec-mac { background: radial-gradient(60% 50% at 50% 0%, rgba(45, 212, 167, 0.08), transparent 70%), var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .tools { margin-top: 52px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .tool { padding: 18px 18px 24px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); }
+  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .tool { padding-bottom: 8px; min-width: 0; }
   .tool-1 { grid-row: span 2; display: flex; flex-direction: column; }
   .tool-1 .tool-shot { flex: 1; }
-  .tool-shot { border-radius: 14px; overflow: hidden; background: #0b1016; border: 1px solid var(--line); display: grid; place-items: center; }
-  .tool-shot img { width: 100%; height: auto; display: block; }
-  .tool h3 { margin: 18px 6px 0; font-size: 21px; }
-  .tool p { margin: 8px 6px 0; color: var(--muted); font-size: 15px; }
-  .keys { display: inline-flex; gap: 4px; margin-left: 10px; vertical-align: 3px; }
-  .card .keys { margin-top: 10px; }
-  kbd { font: 600 12px Inter, sans-serif; min-width: 14px; text-align: center; padding: 3px 7px; border-radius: 6px; background: rgba(45, 212, 167, 0.1); border: 1px solid rgba(45, 212, 167, 0.3); color: var(--teal-2); }
-  .tgrid { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .notch-gal { margin-top: 18px; padding: 24px; border-radius: 24px; border: 1px solid var(--line); background: #05080c; }
-  .notch-gal ul { list-style: none; margin: 0; padding: 0 0 6px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; }
-  .notch-gal li { flex: none; width: 340px; scroll-snap-align: start; }
-  .notch-gal img { width: 100%; height: auto; display: block; border-radius: 0 0 20px 20px; }
-  .notch-gal span { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); }
-  .island-gal { margin-top: 18px; padding: 24px; border-radius: 24px; border: 1px solid var(--line); background: #05080c; }
+  .tool-shot { display: grid; place-items: center; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line-2); background: #171717; }
+  .tool-shot img { display: block; width: 100%; height: auto; }
+  .tool h3 { margin-top: 16px; font-size: 20px; font-weight: 600; }
+  .tool p { margin: 6px 0 0; font-size: 15px; }
+  .keys { display: inline-flex; gap: 4px; margin-left: 10px; vertical-align: 2px; }
+  .card-art .keys { margin-top: 10px; }
+  .notch-gal, .island-gal { margin-top: 20px; padding: 20px; border-radius: var(--radius); background: #171717; color: #b8b8b4; }
+  .notch-gal { color-scheme: dark; }
+  .notch-gal .dl-mono, .island-gal .dl-mono { margin: 0 0 16px; color: #b8b8b4; }
+  .notch-gal ul { list-style: none; margin: 0; padding: 0 0 6px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; }
+  .notch-gal li { flex: none; width: min(340px, 78vw); scroll-snap-align: start; }
+  .notch-gal img, .island-grid img { display: block; width: 100%; height: auto; }
+  .notch-gal span { display: block; margin-top: 8px; font-size: 13px; }
   .island-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; }
-  .island-grid figure { margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.08); background: #0b1016; display: flex; flex-direction: column; justify-content: center; }
+  .island-grid figure { display: flex; flex-direction: column; justify-content: center; margin: 0; border: 1px solid #333; border-radius: 10px; overflow: hidden; }
   .island-big { grid-row: span 2; }
-  .island-grid img { width: 100%; height: auto; display: block; }
-  .island-grid figcaption { padding: 10px 14px; font-size: 13px; color: var(--muted); border-top: 1px solid rgba(255, 255, 255, 0.08); margin-top: auto; }
+  .island-grid figcaption { margin-top: auto; padding: 10px 14px; border-top: 1px solid #333; font-size: 13px; }
+  .tgrid { margin-top: 20px; }
 
-  .care { margin-top: 48px; padding: 36px; border-radius: 28px; background: var(--card); border: 1px solid var(--line); }
-  .care-head { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 40px; align-items: end; }
-  .care-head h3 { font-size: clamp(22px, 2.4vw, 30px); }
-  .care-head p { margin: 0; color: var(--muted); font-size: 15px; }
-  .care-grid { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 16px; }
-  .care-shot { height: 180px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #0b1016; margin-bottom: 14px; }
-  .care-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+  .care-head { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 48px; align-items: end; }
+  .care-head > p { margin: 0; font-size: 15px; }
+  .care-grid { grid-template-columns: repeat(4, 1fr); margin-top: 28px; }
+  .care-shot { height: 180px; margin-bottom: 14px; overflow: hidden; border-radius: 12px; border: 1px solid var(--line-2); background: #171717; }
+  .care-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
   .care-fit { display: grid; place-items: center; }
   .care-fit img { height: auto; object-fit: contain; }
-  .care-grid b { display: block; font: 600 16px Sora, sans-serif; letter-spacing: -0.02em; }
-  .care-grid span { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
-  .care-note { margin: 26px 0 0; padding: 16px 18px; border-radius: 14px; border: 1px dashed rgba(45, 212, 167, 0.35); background: rgba(45, 212, 167, 0.04); font-size: 14px; color: var(--muted); }
-  .care-note :global(b) { color: var(--fg); }
-  .upd { margin-top: 18px; display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: center; padding: 10px; }
-  .upd .art { height: 150px; border: 0; border-radius: 12px; }
-  .upd h3 { font-size: 19px; }
-  .upd p { font-size: 15px; }
-  .upd :global(b) { color: var(--fg); }
+  .care-grid b { display: block; color: var(--ink); font-size: 16px; font-weight: 600; }
+  .care-grid span { display: block; margin-top: 4px; font-size: 14px; }
+  .care-note { margin: 28px 0 0; font-size: 14px; color: var(--muted); }
+  .care-note :global(b), .upd :global(b), .steps :global(b) { color: var(--ink); }
+  .upd { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: center; margin-top: 32px; overflow: hidden; }
+  .upd .art { height: 150px; border: 0; }
 
-  /* download */
-  .sec-dl { border-top: 1px solid var(--line); }
-  .steps { list-style: none; margin: 52px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .steps .card { display: flex; flex-direction: column; gap: 4px; }
-  .num { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font: 600 15px Sora, sans-serif; background: var(--teal); color: #032119; margin-bottom: 14px; }
-  .steps h3 { font-size: 20px; }
-  .steps .dls { margin-top: auto; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
-  .steps .dls a { margin-top: 0; padding-top: 0; }
-  .steps a { margin-top: auto; padding-top: 14px; color: var(--teal-2); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
-  .pair { margin-top: auto; padding-top: 14px; font: 600 22px ui-monospace, Menlo, monospace; letter-spacing: 0.12em; color: var(--teal-2); }
-  .note { margin: 28px auto 0; max-width: 720px; text-align: center; font-size: 14px; color: var(--muted); }
+  .steps li { display: flex; flex-direction: column; gap: 6px; padding: 24px; }
+  .steps h3 { font-size: 20px; font-weight: 600; }
+  .steps p { margin: 0 0 12px; font-size: 14.5px; }
+  .num { font: 500 12px var(--mono); color: var(--muted); }
+  .steps .dls { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0 20px; }
+  .steps a { display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; color: var(--ink); font-weight: 500; font-size: 14.5px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .pair { margin-top: auto; font: 500 22px/44px var(--mono); letter-spacing: 0.08em; color: var(--ink); }
+  .note { margin: 28px 0 0; max-width: 760px; font-size: 14px; color: var(--muted); }
 
-  :global(.dl-motion) .dl-reveal { opacity: 0; transform: translateY(22px) scale(0.99); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.8,.2,1); }
-  :global(.dl-motion) .dl-reveal:global(.is-in) { opacity: 1; transform: none; }
-
-  @media (max-width: 1060px) {
-    .work-list, .care-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 960px) {
+  @media (max-width: 1060px) { .work-list, .care-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 860px) {
     .grid, .tgrid { grid-template-columns: 1fr 1fr; }
-    .tools, .steps, .wid, .care-head, .island-grid { grid-template-columns: 1fr; }
-    .island-big { grid-row: auto; }
-    .tool-1 { grid-row: auto; }
-    .solo { grid-template-columns: 1fr; }
+    .tools, .steps, .wid, .care-head, .island-grid, .solo { grid-template-columns: 1fr; }
+    .tool-1, .island-big { grid-row: auto; }
     .solo-copy { position: static; }
-    .solo-phone { display: none; }
-    .devices { height: 460px; }
-    .laptop { width: 88%; }
-    .laptop-screen img { height: 320px; }
-    .phone { width: 170px; top: 120px; right: 0; }
-    .upd { grid-template-columns: 240px 1fr; }
   }
   @media (max-width: 560px) {
-    .sec { padding: 76px 0; }
-    .hero { padding-top: 56px; }
-    .grid, .tgrid, .work-list, .care-grid { grid-template-columns: 1fr; }
-    .grp { margin-top: 48px; }
-    .solo-item, .upd, .wid-tiles { grid-template-columns: 1fr; }
-    .notch-gal { padding: 14px; }
-    .notch-gal li { width: 270px; }
-    .work, .care, .wid { padding: 20px; }
+    .grid, .tgrid, .work-list, .care-grid, .solo-item, .upd, .wid-tiles { grid-template-columns: 1fr; }
+    .solo-item, .upd { gap: 0; }
+    .solo-item > div:last-child, .upd > div:last-child { padding: 16px 20px 20px; }
     .wid-art { height: 260px; }
     .wid-art :global(.wg) { zoom: 1; width: 92%; }
-    .devices { height: 340px; margin-top: 48px; }
-    .laptop-screen { padding: 7px; border-radius: 12px 12px 4px 4px; }
-    .laptop-screen img { height: 200px; }
-    .phone { width: 120px; top: 90px; border-radius: 24px; padding: 5px; }
-    .phone img { border-radius: 20px; }
   }
-  @media (prefers-reduced-motion: reduce) { .rings i, .early span { animation: none; } }
 </style>

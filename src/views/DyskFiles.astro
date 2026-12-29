@@ -1,14 +1,14 @@
 ---
 /*
-  DyskFiles product page. Look: dark creative tool — charcoal canvas, electric blue,
-  Space Grotesk, a gallery of real screenshots and the on-disk tree as the hero idea.
+  DyskFiles product page: real screenshots and the on-disk tree that stands in for a database.
   Copy lives in T (Indonesian / English), chosen by `lang`.
 */
-import Base from "../layouts/Base.astro";
+import Base from "../layouts/Site.astro";
+import Hero from "../components/Hero.astro";
 import ProductBar from "../components/ProductBar.astro";
 import ProductFooter from "../components/ProductFooter.astro";
 import Privacy from "../components/Privacy.astro";
-import Faq from "../components/Faq.astro";
+import Faq from "../components/SiteFaq.astro";
 import Support from "../components/Support.astro";
 import ReportBug from "../components/ReportBug.astro";
 import { pick, ui, type Lang } from "../i18n";
@@ -41,21 +41,20 @@ const T = pick(lang, {
     code: "Kode di GitHub",
     meta: ["MIT License", "Electron · Svelte 5", "Intel: jalankan dari source"],
     heroAlt: "Tampilan grid DyskFiles dengan sidebar perpustakaan",
-    palette: "Palet warna",
-    galleryK: "01 / Galeri",
+    galleryK: "Galeri",
     galleryH: "Dibuat untuk orang yang mengoleksi banyak hal.",
     gallery: [
       { title: "Inspector dan palet warna", text: "Rating, tag, folder, catatan, URL, dan palet warna dengan persentase." },
       { title: "Pratinjau", text: "Putar, balik, potong, ukuran asli, dan navigasi berikutnya/sebelumnya." },
       { title: "Impor dari mana saja", text: "Seret file, pilih folder, URL, atau perpustakaan Eagle." },
     ],
-    treeK: "02 / Tanpa database",
+    treeK: "Tanpa database",
     treeH1: "Folder di disk ", treeHl: "adalah", treeH2: " indeksnya.",
     treeBody: "Eagle menyimpan item di folder bernama acak. DyskFiles mengelompokkan setiap item ke folder sesuai tiga huruf pertama nama filenya, lalu menaruh file asli, thumbnail WebP, dan metadata JSON berdampingan.",
     ticks: ["Tetap terbaca walau aplikasinya tidak ada.", "Mudah dicadangkan, disinkronkan, dan dipindah.", "Ekspor tampilan mana pun ke folder baru, lengkap dengan <code>metadata.csv</code>."],
     treeLabel: "Contoh struktur perpustakaan di disk",
     tree: { lib: "nama, versi, jumlah item", tags: "daftar tag", filters: "smart folder", folders: "folder", pre: "nama diawali \"pre\"", orig: "file asli", thumb: "thumbnail" },
-    featK: "03 / Fitur",
+    featK: "Fitur",
     featH: "Semua yang diharapkan dari perpustakaan media modern.",
     features: [
       { t: "Beberapa perpustakaan", d: "Simpan beberapa perpustakaan .dyskfiles dan pindah dari sidebar. Yang terakhir dibuka lagi saat aplikasi jalan." },
@@ -69,7 +68,7 @@ const T = pick(lang, {
       { t: "Check Library", d: "Memperbaiki thumbnail hilang dan file nyasar. Tidak ada yang dihapus: semua dipindah ke lost-found/." },
     ],
     secNote: "<b>Aman sejak arsitekturnya.</b> Renderer Electron terisolasi penuh, dan media disajikan lewat protokol <code>asset://</code> dengan dukungan HTTP Range, tanpa mematikan <code>webSecurity</code>.",
-    dlK: "04 / Unduh",
+    dlK: "Unduh",
     dlH: "Gratis. Open source. Milik Anda.",
     dlBody: "<b>Mac:</b> buka DMG, lalu seret DyskFiles ke Applications. Aplikasi belum ter-notarize, jadi izinkan peluncuran pertama di <b>System Settings › Privacy &amp; Security › Open Anyway</b>.<br><b>Windows:</b> jalankan installer-nya. Installer belum ditandatangani, jadi kalau SmartScreen muncul, pilih <b>More info › Run anyway</b>.",
     notes: "Catatan project",
@@ -112,21 +111,20 @@ const T = pick(lang, {
     code: "Code on GitHub",
     meta: ["MIT License", "Electron · Svelte 5", "Intel: run from source"],
     heroAlt: "DyskFiles grid view with the library sidebar",
-    palette: "Color palette",
-    galleryK: "01 / Gallery",
+    galleryK: "Gallery",
     galleryH: "Made for people who collect a lot of things.",
     gallery: [
       { title: "Inspector and color palette", text: "Rating, tags, folders, notes, URL, and a color palette with percentages." },
       { title: "Preview", text: "Rotate, flip, crop, actual size, and next/previous navigation." },
       { title: "Import from anywhere", text: "Drag in files, pick a folder, paste a URL, or bring an Eagle library." },
     ],
-    treeK: "02 / No database",
+    treeK: "No database",
     treeH1: "The folders on disk ", treeHl: "are", treeH2: " the index.",
     treeBody: "Eagle stores items in randomly named folders. DyskFiles groups each item into a folder named after the first three letters of its file name, and keeps the original, a WebP thumbnail, and JSON metadata side by side.",
     ticks: ["Still readable even without the app.", "Easy to back up, sync, and move.", "Export any view to a new folder, with a <code>metadata.csv</code>."],
     treeLabel: "Example library layout on disk",
     tree: { lib: "name, version, item count", tags: "tag list", filters: "smart folders", folders: "folders", pre: "names starting with \"pre\"", orig: "the original", thumb: "thumbnail" },
-    featK: "03 / Features",
+    featK: "Features",
     featH: "Everything you expect from a modern media library.",
     features: [
       { t: "Multiple libraries", d: "Keep several .dyskfiles libraries and switch between them from the sidebar. The last one reopens on launch." },
@@ -140,7 +138,7 @@ const T = pick(lang, {
       { t: "Check Library", d: "Repairs missing thumbnails and stray files. Nothing is deleted: everything goes to lost-found/." },
     ],
     secNote: "<b>Secure by design.</b> The Electron renderer is fully isolated, and media is served through an <code>asset://</code> protocol with HTTP Range support, without turning off <code>webSecurity</code>.",
-    dlK: "04 / Download",
+    dlK: "Download",
     dlH: "Free. Open source. Yours.",
     dlBody: "<b>Mac:</b> open the DMG and drag DyskFiles into Applications. The app isn't notarized yet, so allow the first launch in <b>System Settings › Privacy &amp; Security › Open Anyway</b>.<br><b>Windows:</b> run the installer. It isn't code-signed yet, so if SmartScreen appears, choose <b>More info › Run anyway</b>.",
     notes: "Project notes",
@@ -184,11 +182,8 @@ const swatches = [
   path={Astro.url.pathname}
   ogImage="/images/products/dyskfiles/og.jpg"
   ogTitle="DyskFiles"
-  fonts="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-  theme="dark"
-  themeColor="#0d0e12"
 >
-  <div class="df" id="top">
+  <div id="top">
     <ProductBar
       lang={lang}
       repo="DyskLab/dyskfiles"
@@ -205,129 +200,94 @@ const swatches = [
     />
 
     <main>
-      <header class="hero">
-        <div class="wrap hero-grid">
-          <div class="hero-copy">
-            <p class="chip"><span class="dot"></span>{T.chip}</p>
-            <h1>{T.h1a}<br />{T.h1b}<span class="hl">{T.h1hl}</span></h1>
-            <p class="lede">{T.lede}</p>
-            <div class="cta">
-              <a class="btn btn-blue" href={mac.url} download>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" /></svg>
-                {T.dlMac}
-              </a>
-              <a class="btn btn-blue btn-win" href={win.url} download>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" /></svg>
-                {T.dlWin}
-              </a>
-              <a class="btn btn-line" href={repo} target="_blank" rel="noopener">{T.code}<span class="sr">{nt}</span></a>
-            </div>
-            <ul class="meta">
-              {T.meta.map((m) => <li>{m}</li>)}
-            </ul>
-          </div>
-          <div class="hero-shot dl-reveal">
-            <img src={img("01-grid")} width="1800" height="1116" alt={T.heroAlt} fetchpriority="high" />
-            <div class="palette" aria-hidden="true">
-              <span class="palette-t">{T.palette}</span>
-              <div class="palette-row">
-                {swatches.map((s) => <i style={`--c:${s.c};flex:${parseInt(s.p)}`}><b>{s.p}</b></i>)}
-              </div>
-            </div>
-          </div>
+      <Hero
+        mark={["Dysk", "Files"]}
+        h1={`${T.h1a} ${T.h1b}${T.h1hl}`}
+        lede={T.lede}
+        facts={T.meta}
+        shot={{ src: img("01-grid"), alt: T.heroAlt, width: 1800, height: 1116 }}
+        cap={T.chip}
+      >
+        <div class="dl-actions">
+          <a class="dl-btn dl-btn-primary" href={mac.url} download>{T.dlMac}</a>
+          <a class="dl-btn dl-btn-primary" href={win.url} download>{T.dlWin}</a>
+          <a class="dl-btn dl-btn-ghost" href={repo} target="_blank" rel="noopener">{T.code}<span class="sr">{nt}</span></a>
         </div>
-      </header>
+      </Hero>
 
-      <section id="galeri" class="sec">
-        <div class="wrap">
-          <div class="head dl-reveal">
-            <p class="kicker">{T.galleryK}</p>
-            <h2>{T.galleryH}</h2>
+      <section id="galeri" class="dl-sec dl-alt">
+        <div class="dl-wrap">
+          <div class="dl-head dl-reveal">
+            <p class="dl-label">{T.galleryK}</p>
+            <h2 class="dl-h2">{T.galleryH}</h2>
           </div>
-          <div class="gallery">
-            {gallery.map((g, i) => (
-              <figure class={`shot shot-${i + 1} dl-reveal`}>
+          <div class="dl-figs gallery">
+            {gallery.map((g) => (
+              <figure class="dl-fig dl-reveal">
                 <img src={g.src} width="1800" height="1116" alt={g.title} loading="lazy" decoding="async" />
-                <figcaption><b>{g.title}</b><span>{g.text}</span></figcaption>
+                <figcaption><b>{g.title}</b>{g.text}</figcaption>
               </figure>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="tanpa-database" class="sec sec-tree">
-        <div class="wrap tree-grid">
-          <div class="dl-reveal">
-            <p class="kicker">{T.treeK}</p>
-            <h2>{T.treeH1}<span class="hl">{T.treeHl}</span>{T.treeH2}</h2>
-            <p class="body">{T.treeBody}</p>
-            <ul class="ticks">
+      <section id="tanpa-database" class="dl-sec">
+        <div class="dl-wrap dl-split">
+          <div>
+            <p class="dl-label">{T.treeK}</p>
+            <h2 class="dl-h2">{T.treeH1}{T.treeHl}{T.treeH2}</h2>
+            <p class="dl-sub">{T.treeBody}</p>
+            <ul class="dl-list">
               {T.ticks.map((t) => <li set:html={t} />)}
             </ul>
           </div>
-          <pre class="tree dl-reveal" aria-label={T.treeLabel}><code><span class="d">MyLibrary.dyskfiles/</span>
-├── library.json        <span class="c"># {T.tree.lib}</span>
-├── tags.json           <span class="c"># {T.tree.tags}</span>
-├── filters.json        <span class="c"># {T.tree.filters}</span>
-├── folders.json        <span class="c"># {T.tree.folders}</span>
-├── <span class="d">pre/</span>                <span class="c"># {T.tree.pre}</span>
+          <pre class="dl-pre dl-reveal" tabindex="0" role="region" aria-label={T.treeLabel}><code><b>MyLibrary.dyskfiles/</b>
+├── library.json        <i># {T.tree.lib}</i>
+├── tags.json           <i># {T.tree.tags}</i>
+├── filters.json        <i># {T.tree.filters}</i>
+├── folders.json        <i># {T.tree.folders}</i>
+├── <b>pre/</b>                <i># {T.tree.pre}</i>
 │   ├── preview-l9x2ka.json
-│   ├── preview-l9x2ka.png  <span class="c"># {T.tree.orig}</span>
-│   └── preview-l9x2ka.webp <span class="c"># {T.tree.thumb}</span>
-└── <span class="d">mov/</span>
+│   ├── preview-l9x2ka.png  <i># {T.tree.orig}</i>
+│   └── preview-l9x2ka.webp <i># {T.tree.thumb}</i>
+└── <b>mov/</b>
     ├── movie-k1p8.json
     ├── movie-k1p8.mov
     └── movie-k1p8.webp</code></pre>
         </div>
       </section>
 
-      <section id="fitur" class="sec">
-        <div class="wrap">
-          <div class="head dl-reveal">
-            <p class="kicker">{T.featK}</p>
-            <h2>{T.featH}</h2>
+      <section id="fitur" class="dl-sec dl-dark">
+        <div class="dl-wrap">
+          <div class="dl-head dl-reveal">
+            <p class="dl-label">{T.featK}</p>
+            <h2 class="dl-h2">{T.featH}</h2>
           </div>
-          <ul class="feats">
-            {T.features.map((f, i) => (
-              <li class="feat dl-reveal">
-                <span class="n">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{f.t}</h3>
-                <p>{f.d}</p>
-              </li>
-            ))}
-          </ul>
-          <div class="sec-note dl-reveal">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6l-8-3Z" /></svg>
-            <p set:html={T.secNote} />
-          </div>
+          <ul class="dl-rows">{T.features.map((f) => <li class="dl-reveal"><h3>{f.t}</h3><p>{f.d}</p></li>)}</ul>
+          <p class="dl-sub sec-note" set:html={T.secNote} />
         </div>
       </section>
 
-      <section id="unduh" class="sec sec-dl">
-        <div class="wrap dl-grid">
-          <div class="dl-reveal">
-            <p class="kicker">{T.dlK}</p>
-            <h2>{T.dlH}</h2>
-            <p class="body" set:html={T.dlBody} />
-            <div class="cta">
-              <a class="btn btn-blue dl-file" href={mac.url} download>
-                <span>{T.dlMac}</span><small>{T.macSub}{mac.version && ` · v${mac.version}`}</small>
-              </a>
-              <a class="btn btn-blue btn-win dl-file" href={win.url} download>
-                <span>{T.dlWin}</span><small>{T.winSub}{win.version && ` · v${win.version}`}</small>
-              </a>
-            </div>
-            <div class="cta cta-sub">
-              <a class="btn btn-line" href={releases} target="_blank" rel="noopener">{T.allReleases}<span class="sr">{nt}</span></a>
-              <a class="btn btn-line" href="https://www.fanny.dev/projects/dyskfiles/">{T.notes}</a>
+      <section id="unduh" class="dl-sec">
+        <div class="dl-wrap dl-split">
+          <div>
+            <p class="dl-label">{T.dlK}</p>
+            <h2 class="dl-h2">{T.dlH}</h2>
+            <p class="dl-sub" set:html={T.dlBody} />
+            <div class="dl-actions">
+              <a class="dl-btn dl-btn-primary" href={mac.url} download>{T.dlMac} <small>{T.macSub}{mac.version && ` · v${mac.version}`}</small></a>
+              <a class="dl-btn dl-btn-primary" href={win.url} download>{T.dlWin} <small>{T.winSub}{win.version && ` · v${win.version}`}</small></a>
+              <a class="dl-btn dl-btn-ghost" href={releases} target="_blank" rel="noopener">{T.allReleases}<span class="sr">{nt}</span></a>
+              <a class="dl-btn dl-btn-ghost" href="https://www.fanny.dev/projects/dyskfiles/">{T.notes}</a>
             </div>
           </div>
-          <div class="term dl-reveal" role="group" aria-label={T.termLabel}>
-            <div class="term-bar"><i></i><i></i><i></i><span>{T.termBar}</span></div>
-            <pre><code><span class="p">$</span> git clone {repo}.git
-<span class="p">$</span> cd dyskfiles
-<span class="p">$</span> npm install
-<span class="p">$</span> npm run dev</code></pre>
+          <div class="dl-reveal">
+            <p class="dl-mono">{T.termBar}</p>
+            <pre class="dl-pre" tabindex="0" role="region" aria-label={T.termLabel}><code>$ <b>git clone {repo}.git</b>
+$ <b>cd dyskfiles</b>
+$ <b>npm install</b>
+$ <b>npm run dev</b></code></pre>
           </div>
         </div>
       </section>
@@ -340,111 +300,9 @@ const swatches = [
 
     <ProductFooter lang={lang} current="dyskfiles" />
   </div>
-  <script src="../scripts/reveal.js"></script>
 </Base>
 
 <style>
-  :global(body) { margin: 0; background: #0d0e12; }
-  .df {
-    --bg: #0d0e12; --panel: #14161c; --line: #23262f; --fg: #f4f5f7; --muted: #9aa0ad; --blue: #3b82f6; --cyan: #22d3ee;
-    --pb-bg: var(--bg); --pb-fg: var(--fg); --pb-muted: var(--muted); --pb-line: var(--line); --pb-hover: #1b1e26;
-    --pb-btn-bg: var(--blue); --pb-btn-fg: #fff; --pb-font: "Space Grotesk", sans-serif;
-    --pf-line: var(--line); --pf-muted: var(--muted); --pf-fg: var(--fg); --pf-card: var(--panel); --pf-hover: #3a3f4c;
-    background: var(--bg); color: var(--fg); font: 400 16px/1.6 "Space Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden;
-  }
-  .wrap { width: min(1160px, calc(100% - 32px)); margin: 0 auto; }
-  :global(.df .sr) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  h1, h2, h3 { margin: 0; letter-spacing: -0.03em; line-height: 1.05; }
-  .hl { background: linear-gradient(90deg, var(--blue), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  code { font: 500 0.88em "JetBrains Mono", monospace; color: #c9d6ff; }
-
-  .btn { display: inline-flex; align-items: center; gap: 9px; height: 48px; padding: 0 20px; border-radius: 12px; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform 0.2s, background 0.2s, border-color 0.2s; }
-  .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .btn:hover { transform: translateY(-2px); }
-  .btn-blue { background: var(--blue); color: #fff; box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.7); }
-  .btn-win { background: #1f2937; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
-  .dl-file { flex-direction: column; align-items: flex-start; gap: 0; height: auto; min-height: 58px; padding: 10px 20px; line-height: 1.25; }
-  .dl-file small { font-size: 12.5px; font-weight: 500; opacity: 0.75; }
-  .cta-sub { margin-top: 12px; }
-  .btn-line { border: 1px solid var(--line); color: var(--fg); background: var(--panel); }
-  .btn-line:hover { border-color: #3a3f4c; }
-
-  .hero { position: relative; padding: 80px 0 40px; }
-  .hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 700px; background: radial-gradient(50% 50% at 70% 30%, rgba(59, 130, 246, 0.28), transparent 70%), radial-gradient(40% 40% at 20% 10%, rgba(34, 211, 238, 0.12), transparent 70%); pointer-events: none; }
-  .hero-grid { position: relative; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center; }
-  .chip { display: inline-flex; align-items: center; gap: 9px; margin: 0; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); font-size: 13px; color: var(--muted); }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
-  h1 { margin-top: 22px; font-size: clamp(40px, 5.4vw, 68px); font-weight: 700; }
-  .lede { margin: 20px 0 0; font-size: 18px; color: var(--muted); max-width: 520px; }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-  .meta { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .meta li { font: 500 12.5px "JetBrains Mono", monospace; color: var(--muted); padding: 5px 9px; border: 1px dashed var(--line); border-radius: 7px; }
-  .hero-shot { position: relative; }
-  .hero-shot img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8), 0 0 0 6px rgba(255, 255, 255, 0.03); }
-  .palette { position: absolute; left: -28px; bottom: -28px; width: 300px; padding: 14px; border-radius: 14px; background: rgba(20, 22, 28, 0.92); border: 1px solid var(--line); box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-  .palette-t { font-size: 12px; color: var(--muted); }
-  .palette-row { margin-top: 8px; display: flex; gap: 3px; height: 34px; }
-  .palette-row i { position: relative; background: var(--c); border-radius: 5px; }
-  .palette-row b { position: absolute; left: 0; right: 0; bottom: -18px; text-align: center; font: 500 10px "JetBrains Mono", monospace; color: var(--muted); }
-  .palette { padding-bottom: 28px; }
-
-  .sec { padding: 110px 0; }
-  .head { max-width: 680px; }
-  .kicker { margin: 0 0 14px; font: 500 13px "JetBrains Mono", monospace; color: var(--blue); }
-  h2 { font-size: clamp(30px, 4vw, 48px); font-weight: 700; }
-  .body { margin: 18px 0 0; font-size: 17px; color: var(--muted); }
-
-  .gallery { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .shot { margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
-  .shot img { width: 100%; height: auto; display: block; transition: transform 0.6s cubic-bezier(.2,.8,.2,1); }
-  .shot:hover img { transform: scale(1.02); }
-  .shot figcaption { padding: 14px 18px 16px; display: grid; gap: 2px; border-top: 1px solid var(--line); }
-  .shot figcaption b { font-size: 15.5px; }
-  .shot figcaption span { font-size: 14px; color: var(--muted); }
-
-  .sec-tree { background: linear-gradient(180deg, transparent, #0a0b0e 30%, #0a0b0e 70%, transparent); }
-  .tree-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .ticks { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px; }
-  .ticks li { position: relative; padding-left: 28px; color: var(--fg); }
-  .ticks li::before { content: ""; position: absolute; left: 0; top: 7px; width: 14px; height: 8px; border-left: 2px solid var(--cyan); border-bottom: 2px solid var(--cyan); transform: rotate(-45deg); }
-  .tree { margin: 0; padding: 26px 28px; border-radius: 16px; border: 1px solid var(--line); background: #08090c; overflow-x: auto; font: 400 14px/1.75 "JetBrains Mono", monospace; color: #b8bfcc; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04); }
-  .tree code { font: inherit; color: inherit; }
-  .tree .d { color: #8ab4ff; font-weight: 500; }
-  .tree .c { color: #5c6373; }
-
-  .feats { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-  .feat { padding: 28px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background 0.25s; }
-  .feat:hover { background: var(--panel); }
-  .feat .n { font: 500 12px "JetBrains Mono", monospace; color: var(--blue); }
-  .feat h3 { margin-top: 14px; font-size: 19px; }
-  .feat p { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
-  .sec-note { margin-top: 24px; display: flex; gap: 14px; align-items: flex-start; padding: 20px 22px; border-radius: 14px; border: 1px solid rgba(59, 130, 246, 0.3); background: rgba(59, 130, 246, 0.07); }
-  .sec-note svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--blue); stroke-width: 1.8; stroke-linejoin: round; }
-  .sec-note p { margin: 0; color: var(--muted); font-size: 15px; }
-  .sec-note b { color: var(--fg); }
-
-  .sec-dl { border-top: 1px solid var(--line); }
-  .dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .term { border-radius: 14px; border: 1px solid var(--line); background: #08090c; overflow: hidden; }
-  .term-bar { display: flex; align-items: center; gap: 7px; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
-  .term-bar i { width: 10px; height: 10px; border-radius: 50%; background: #2a2e38; }
-  .term-bar span { margin-left: 8px; }
-  .term pre { margin: 0; padding: 20px; overflow-x: auto; font: 400 14px/1.8 "JetBrains Mono", monospace; color: #d6dbe5; }
-  .term code { font: inherit; color: inherit; }
-  .term .p { color: var(--cyan); }
-
-  :global(.dl-motion) .dl-reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.8,.2,1); }
-  :global(.dl-motion) .dl-reveal:global(.is-in) { opacity: 1; transform: none; }
-
-  @media (max-width: 960px) {
-    .hero-grid, .tree-grid, .dl-grid { grid-template-columns: 1fr; }
-    .palette { left: 12px; bottom: -24px; width: 240px; }
-    .gallery { grid-template-columns: 1fr; }
-    .feats { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 620px) {
-    .sec { padding: 76px 0; }
-    .hero { padding-top: 52px; }
-    .feats { grid-template-columns: 1fr; }
-  }
+  .gallery > figure:first-child { grid-column: 1 / -1; }
+  .sec-note { max-width: 760px; margin-top: 32px; }
 </style>

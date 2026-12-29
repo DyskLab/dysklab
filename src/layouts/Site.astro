@@ -11,12 +11,10 @@ interface Props {
   path?: string;
   ogImage?: string;
   ogTitle?: string;
-  fonts?: string;
-  accent?: string; // product colour; tints every accent-coloured part of the page
   jsonLd?: object | object[];
 }
 import { langOf, alternate } from "../i18n";
-const { title, description, path = "/", ogImage = "/og.jpg", ogTitle = "DyskLab", fonts = "https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap", accent, jsonLd } = Astro.props;
+const { title, description, path = "/", ogImage = "/og.jpg", ogTitle = "DyskLab", jsonLd } = Astro.props;
 const site = Astro.site!;
 const lang = langOf(new URL(path, site));
 const url = new URL(path, site).href;
@@ -26,7 +24,7 @@ const image = new URL(ogImage, site).href;
 ---
 
 <!doctype html>
-<html lang={lang} data-theme="dark" style={accent ? `--accent:${accent}` : undefined}>
+<html lang={lang} data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -46,7 +44,7 @@ const image = new URL(ogImage, site).href;
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href={fonts} />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" />
 
     <meta name="description" content={description} />
     <meta name="author" content="Fanny" />
@@ -55,7 +53,7 @@ const image = new URL(ogImage, site).href;
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="x-default" href={enUrl} />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="theme-color" content="#111317" />
+    <meta name="theme-color" content="#191919" />
 
     <meta property="og:site_name" content="DyskLab" />
     <meta property="og:type" content="website" />

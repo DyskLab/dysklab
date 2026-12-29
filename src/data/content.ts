@@ -21,7 +21,7 @@ const local = Object.values(import.meta.glob<{ cases?: Content["cases"] }>("./dr
 const content: Content = 
 {
   "description": "DyskLab adalah software house di Gresik, Jawa Timur: pembuatan website, aplikasi web dan mobile, integrasi sistem, setup server, maintenance, dan perbaikan bug untuk perusahaan di Indonesia.",
-  "whatsapp": "628511741230",
+  "whatsapp": "6285117241230",
   "email": "me@fanny.dev",
   "process": [
     {
@@ -278,21 +278,6 @@ const content: Content =
       "repo": "https://github.com/DyskLab/dyskshot"
     },
     {
-      "slug": "dyskrar",
-      "page": "/produk/dyskrar/",
-      "name": "DyskRar",
-      "kind": "Pengarsip file",
-      "kind_en": "File archiver",
-      "platform": "macOS, CLI",
-      "icon": "/images/apps/dyskrar.png",
-      "text": "Pengarsip file sederhana ala WinRAR: buat, buka, ekstrak, dan uji ZIP, 7z, dan TAR, serta ekstrak RAR, lewat jendela atau terminal.",
-      "stack": [
-        "Rust",
-        "egui"
-      ],
-      "repo": "https://github.com/DyskLab/dyskrar"
-    },
-    {
       "slug": "dyskrecord",
       "page": "/produk/dyskrecord/",
       "name": "DyskRecord",
@@ -308,47 +293,22 @@ const content: Content =
       ]
     },
     {
-      "slug": "dyskex",
-      "page": "/produk/dyskex/",
-      "name": "Dyskex",
-      "kind": "Autocomplete AI",
-      "kind_en": "AI autocomplete",
-      "platform": "VS Code",
-      "icon": "/images/apps/dyskex.svg",
-      "text": "Autocomplete AI untuk VS Code yang menemukan sendiri backend AI di komputer Anda, memilih model per tugas, dan memantau pemakaian token.",
+      "slug": "dyskvtuber",
+      "page": "/produk/dyskvtuber/",
+      "name": "DyskVtuber",
+      "kind": "Avatar VTuber",
+      "kind_en": "VTuber avatar",
+      "platform": "macOS",
+      "icon": "/images/apps/dyskvtuber.png",
+      "text": "Avatar anime yang digerakkan webcam: pelacakan wajah dan badan, baju, aksesoris, dan impor Live2D, untuk OBS, Discord, dan panggilan video.",
       "stack": [
-        "JavaScript",
-        "VS Code API"
+        "Swift",
+        "Apple Vision",
+        "Live2D"
       ]
     }
   ],
   "cases": [
-    {
-      "slug": "easytradegroup",
-      "kind": "Project klien",
-      "kind_en": "Client project",
-      "client_project": true,
-      "client": "Easy Trade Group",
-      "sector": "Finansial dan Trading",
-      "sector_en": "Finance and trading",
-      "title": "Website multi-halaman dan portal edukasi trading dengan CMS kustom",
-      "title_en": "Bilingual website and trading education portal on a custom CMS",
-      "problem": "Platform copy trading dan edukasi finansial membutuhkan website yang profesional, informatif, patuh regulasi risiko finansial, dan mudah dikelola tanpa ketergantungan pada plugin pihak ketiga.",
-      "problem_en": "A copy trading and financial education platform needed a professional, informative website that respects financial risk rules and is easy to run without depending on third-party plugins.",
-      "built": "Website multi-halaman dua bahasa (Indonesia & Inggris) dengan CMS Laravel 13, modul Master Trader terverifikasi dengan riwayat performa, integrasi VPS dan Expert Advisor (EA), autentikasi 2FA Fortify, serta dashboard admin Livewire 3 kustom.",
-      "built_en": "A bilingual (Indonesian and English) multipage site on a Laravel 13 CMS, a verified Master Trader module with performance history, VPS and Expert Advisor (EA) integration, Fortify 2FA, and a custom Livewire 3 admin.",
-      "result": "Materi edukasi dan katalog Master Trader dapat diperbarui langsung oleh tim, memberikan transparansi risiko dan alur onboarding yang jelas bagi calon trader.",
-      "result_en": "The team updates learning material and the Master Trader catalogue themselves, giving would-be traders clear risk information and onboarding.",
-      "image": "/images/cases/easytradegroup.jpg",
-      "stack": [
-        "Laravel",
-        "PHP",
-        "Livewire",
-        "Alpine.js"
-      ],
-      "projectUrl": "https://www.fanny.dev/projects/easytradegroup/",
-      "demo": "https://easytradegroup.id"
-    },
     {
       "slug": "umrah-travel-partner-system",
       "kind": "Project klien",
@@ -400,6 +360,32 @@ const content: Content =
       ],
       "projectUrl": "https://www.fanny.dev/projects/lkp-big-dream/",
       "demo": "https://lkpbigdream.com"
+    },
+    {
+      "slug": "easytradegroup",
+      "kind": "Project klien",
+      "kind_en": "Client project",
+      "client_project": true,
+      "client": "Easy Trade Group",
+      "sector": "Finansial dan Trading",
+      "sector_en": "Finance and trading",
+      "title": "Website multi-halaman dan portal edukasi trading dengan CMS kustom",
+      "title_en": "Bilingual website and trading education portal on a custom CMS",
+      "problem": "Platform copy trading dan edukasi finansial membutuhkan website yang profesional, informatif, patuh regulasi risiko finansial, dan mudah dikelola tanpa ketergantungan pada plugin pihak ketiga.",
+      "problem_en": "A copy trading and financial education platform needed a professional, informative website that respects financial risk rules and is easy to run without depending on third-party plugins.",
+      "built": "Website multi-halaman dua bahasa (Indonesia & Inggris) dengan CMS Laravel 13, modul Master Trader terverifikasi dengan riwayat performa, integrasi VPS dan Expert Advisor (EA), autentikasi 2FA Fortify, serta dashboard admin Livewire 3 kustom.",
+      "built_en": "A bilingual (Indonesian and English) multipage site on a Laravel 13 CMS, a verified Master Trader module with performance history, VPS and Expert Advisor (EA) integration, Fortify 2FA, and a custom Livewire 3 admin.",
+      "result": "Materi edukasi dan katalog Master Trader dapat diperbarui langsung oleh tim, memberikan transparansi risiko dan alur onboarding yang jelas bagi calon trader.",
+      "result_en": "The team updates learning material and the Master Trader catalogue themselves, giving would-be traders clear risk information and onboarding.",
+      "image": "/images/cases/easytradegroup.jpg",
+      "stack": [
+        "Laravel",
+        "PHP",
+        "Livewire",
+        "Alpine.js"
+      ],
+      "projectUrl": "https://www.fanny.dev/projects/easytradegroup/",
+      "demo": "https://easytradegroup.id"
     },
     {
       "slug": "mortar-ramaindo",

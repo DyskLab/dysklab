@@ -1,15 +1,15 @@
 ---
 /*
-  DyskFlow product page. Look: bold editorial / neo-brutalist — cream paper, thick ink
-  borders with hard offset shadows, signal red, Bricolage Grotesque + IBM Plex Mono.
-  The hero idea: no terminal, no build step, one-button updates.
-  Copy lives in T (Indonesian and English); facts come from the DyskFlow repo (README, SETUP.md, app/).
+  DyskFlow product page: the page builder drawn as a wireframe, then installing and updating
+  without a terminal. Copy lives in T (Indonesian and English); facts come from the DyskFlow repo
+  (README, SETUP.md, app/).
 */
-import Base from "../layouts/Base.astro";
+import Base from "../layouts/Site.astro";
+import Hero from "../components/Hero.astro";
 import ProductBar from "../components/ProductBar.astro";
 import ProductFooter from "../components/ProductFooter.astro";
 import Privacy from "../components/Privacy.astro";
-import Faq from "../components/Faq.astro";
+import Faq from "../components/SiteFaq.astro";
 import Support from "../components/Support.astro";
 import ReportBug from "../components/ReportBug.astro";
 import { pick, ui, type Lang } from "../i18n";
@@ -38,7 +38,6 @@ const T = pick(lang, {
     howInstall: "Cara pasang",
     shotSite: "Situs", shotSiteAlt: "Situs yang dibuat dengan DyskFlow",
     shotDash: "Dashboard", shotDashAlt: "Dashboard admin DyskFlow",
-    ticker: "Page builder visual ✺ 65 widget ✺ Tanpa terminal ✺ Tanpa Node ✺ Tanpa Vite ✺ Tanpa Composer di server ✺ Update satu tombol ✺ SEO bawaan ✺ Dua bahasa ✺",
     bH2a: "Seret, atur, terbitkan.", bH2b: "Seperti Elementor, tanpa beban.",
     bBody: "Susun halaman dari section, kolom, container, dan widget dengan pratinjau langsung. Hasilnya JSON yang dirender di server, jadi mesin pencari menerima HTML biasa, bukan halaman yang dibangun di browser.",
     mock: {
@@ -132,7 +131,6 @@ const T = pick(lang, {
     howInstall: "How to install",
     shotSite: "Site", shotSiteAlt: "A site built with DyskFlow",
     shotDash: "Dashboard", shotDashAlt: "The DyskFlow admin dashboard",
-    ticker: "Visual page builder ✺ 65 widgets ✺ No terminal ✺ No Node ✺ No Vite ✺ No Composer on the server ✺ One-click updates ✺ Built-in SEO ✺ Two languages ✺",
     bH2a: "Drag, arrange, publish.", bH2b: "Like Elementor, minus the weight.",
     bBody: "Build pages from sections, columns, containers, and widgets with a live preview. The layout is JSON rendered on the server, so search engines get plain HTML, not a page assembled in the browser.",
     mock: {
@@ -223,11 +221,8 @@ const T = pick(lang, {
   path={Astro.url.pathname}
   ogImage="/images/products/dyskflow/og.jpg"
   ogTitle="DyskFlow"
-  fonts="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-  theme="light"
-  themeColor="#f5efe6"
 >
-  <div class="fl" id="top">
+  <div id="top">
     <ProductBar
       lang={lang}
       repo="DyskLab/dyskflow"
@@ -244,41 +239,29 @@ const T = pick(lang, {
     />
 
     <main>
-      <header class="hero">
-        <div class="wrap">
-          <div class="tags">
-            <span>Laravel 13</span><span>PHP 8.3+</span><span>MySQL / SQLite</span><span>MIT</span>
-          </div>
-          <h1>{T.h1a}<br /><span class="mark">{T.h1b}</span></h1>
-          <div class="hero-row">
-            <p class="lede">{T.lede}</p>
-            <div class="cta">
-              <a class="btn btn-red" href={release} target="_blank" rel="noopener">{T.download}<span class="sr">{nt}</span></a>
-              <a class="btn btn-paper" href="#pasang">{T.howInstall}</a>
-            </div>
-          </div>
-          <div class="shots dl-reveal">
-            <figure class="box s-site"><img src={img("01-landing")} width="1800" height="1019" alt={T.shotSiteAlt} fetchpriority="high" /><figcaption>{T.shotSite}</figcaption></figure>
-            <figure class="box s-dash"><img src={img("02-dasbor")} width="1800" height="1019" alt={T.shotDashAlt} loading="lazy" /><figcaption>{T.shotDash}</figcaption></figure>
-          </div>
+      <Hero
+        mark={["Dysk", "Flow"]}
+        h1={`${T.h1a} ${T.h1b}`}
+        lede={T.lede}
+        facts={["Laravel 13", "PHP 8.3+", "MySQL / SQLite", "MIT License"]}
+        shot={{ src: img("01-landing"), alt: T.shotSiteAlt, width: 1800, height: 1019 }}
+        cap={T.shotSite}
+      >
+        <div class="dl-actions">
+          <a class="dl-btn dl-btn-primary" href={release} target="_blank" rel="noopener">{T.download}<span class="sr">{nt}</span></a>
+          <a class="dl-btn dl-btn-ghost" href="#pasang">{T.howInstall}</a>
         </div>
-      </header>
+      </Hero>
 
-      <div class="ticker" aria-hidden="true">
-        <div class="ticker-in">
-          {[0, 1].map(() => <span>{T.ticker}&nbsp;</span>)}
-        </div>
-      </div>
-
-      <section id="builder" class="sec">
-        <div class="wrap">
-          <div class="b-head dl-reveal">
-            <p class="kick red">Page builder</p>
-            <h2>{T.bH2a}<br />{T.bH2b}</h2>
-            <p class="body">{T.bBody}</p>
+      <section id="builder" class="dl-sec">
+        <div class="dl-wrap">
+          <div class="dl-head dl-reveal">
+            <p class="dl-label">Page builder</p>
+            <h2 class="dl-h2">{T.bH2a} {T.bH2b}</h2>
+            <p class="dl-sub">{T.bBody}</p>
           </div>
 
-          <div class="box builder dl-reveal" aria-hidden="true">
+          <div class="builder dl-reveal" aria-hidden="true">
             <div class="b-top">
               <span class="b-logo">DyskFlow</span>
               <span class="b-page">{T.mock.page}</span>
@@ -322,14 +305,14 @@ const T = pick(lang, {
             </div>
           </div>
 
-          <ul class="b-points">
-            {T.points.map((p) => <li class="dl-reveal"><b>{p.t}</b>{p.d}</li>)}
-            <li class="dl-reveal"><b>{T.aiT}</b><code>builder:export</code> {T.and} <code>builder:import</code> {T.aiD}</li>
+          <ul class="dl-cells b-points">
+            {T.points.map((p) => <li><b>{p.t}</b>{p.d}</li>)}
+            <li><b>{T.aiT}</b><code>builder:export</code> {T.and} <code>builder:import</code> {T.aiD}</li>
           </ul>
 
           <div class="wall dl-reveal">
             <div class="wall-n"><span>65</span>{T.wall}</div>
-            <ul class="chips">
+            <ul class="dl-chips">
               {widgets.map((w) => <li>{w}</li>)}
               <li class="more">{T.more}</li>
             </ul>
@@ -338,24 +321,29 @@ const T = pick(lang, {
           <div class="starters dl-reveal">
             <h3>{T.startersH}</h3>
             <p>{T.startersP}</p>
-            <ul>{T.starters.map((t, i) => <li class={`st st-${(i % 4) + 1}`}><span aria-hidden="true"></span>{t}</li>)}</ul>
+            <ul class="dl-chips">{T.starters.map((t) => <li>{t}</li>)}</ul>
           </div>
 
-          <ul class="design">
+          <figure class="dl-fig dl-reveal">
+            <img src={img("02-dasbor")} width="1800" height="1019" alt={T.shotDashAlt} loading="lazy" decoding="async" />
+            <figcaption><b>{T.shotDash}</b></figcaption>
+          </figure>
+
+          <ul class="dl-cells design">
             {T.design.map((d) => (
-              <li class="box dl-reveal"><h3>{d.t}</h3><p>{d.d}</p></li>
+              <li><h3>{d.t}</h3><p>{d.d}</p></li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section id="pasang" class="sec sec-cream">
-        <div class="wrap">
-          <h2 class="dl-reveal">{T.installH2a}<br />{T.installH2b}</h2>
-          <ol class="steps">
+      <section id="pasang" class="dl-sec dl-alt">
+        <div class="dl-wrap">
+          <div class="dl-head dl-reveal"><h2 class="dl-h2">{T.installH2a} {T.installH2b}</h2></div>
+          <ol class="dl-cells dl-reveal">
             {T.install.map((s, i) => (
-              <li class="box step dl-reveal">
-                <span class="big">{i + 1}</span>
+              <li>
+                <span class="dl-mono">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{s.t}</h3>
                 <p>{s.d}</p>
               </li>
@@ -364,14 +352,14 @@ const T = pick(lang, {
         </div>
       </section>
 
-      <section id="landing" class="sec sec-ink">
-        <div class="wrap split">
+      <section id="landing" class="dl-sec dl-dark">
+        <div class="dl-wrap dl-split">
           <div class="dl-reveal">
-            <p class="kick">{T.landK}</p>
-            <h2>{T.landH2a}<br />{T.landH2b}</h2>
-            <p class="body">{T.landBody1} <code>landing/</code>{lang === "id" ? ". " : " "}{T.landBody2}</p>
+            <p class="dl-label">{T.landK}</p>
+            <h2 class="dl-h2">{T.landH2a} {T.landH2b}</h2>
+            <p class="dl-sub">{T.landBody1} <code>landing/</code>{lang === "id" ? ". " : " "}{T.landBody2}</p>
           </div>
-          <pre class="box tree dl-reveal" aria-label={T.treeLabel}><code><span class="r">{T.treeRoot}</span>
+          <pre class="dl-pre dl-reveal" tabindex="0" role="region" aria-label={T.treeLabel}><code><b>{T.treeRoot}</b>
 ├── <b>landing/</b>        <i>{T.tree.landing}</i>
 ├── <b>plugins/</b>        <i>{T.tree.plugins}</i>
 ├── <b>theme/</b>          <i>{T.tree.theme}</i>
@@ -382,29 +370,29 @@ const T = pick(lang, {
         </div>
       </section>
 
-      <section id="update" class="sec">
-        <div class="wrap split">
+      <section id="update" class="dl-sec">
+        <div class="dl-wrap dl-split">
           <div class="dl-reveal">
-            <p class="kick red">{T.updK}</p>
-            <h2>{T.updH2a}<br />{T.updH2b}</h2>
-            <ol class="flow">
-              {T.update.map((u, i) => <li><span>{String(i + 1).padStart(2, "0")}</span>{u}</li>)}
+            <p class="dl-label">{T.updK}</p>
+            <h2 class="dl-h2">{T.updH2a} {T.updH2b}</h2>
+            <ol class="dl-list">
+              {T.update.map((u) => <li>{u}</li>)}
             </ol>
           </div>
-          <div class="box keep dl-reveal">
+          <div class="dl-card keep dl-reveal">
             <p class="keep-t">{T.keepT}</p>
-            <ul>{keep.map((k) => <li><code>{k}</code></li>)}</ul>
+            <ul class="dl-chips">{keep.map((k) => <li><code>{k}</code></li>)}</ul>
             <p class="keep-n">{T.keepN1} <code>vendor.zip</code>{T.keepN2}</p>
           </div>
         </div>
       </section>
 
-      <section id="fitur" class="sec sec-cream">
-        <div class="wrap">
-          <h2 class="dl-reveal">{T.featH2a}<br />{T.featH2b}</h2>
-          <ul class="feats">
+      <section id="fitur" class="dl-sec dl-dark">
+        <div class="dl-wrap">
+          <div class="dl-head dl-reveal"><h2 class="dl-h2">{T.featH2a} {T.featH2b}</h2></div>
+          <ul class="dl-rows">
             {T.features.map((f) => (
-              <li class="box feat dl-reveal">
+              <li class="dl-reveal">
                 <h3>{f.t}</h3>
                 <p>{f.d}</p>
               </li>
@@ -413,14 +401,14 @@ const T = pick(lang, {
         </div>
       </section>
 
-      <section class="sec">
-        <div class="wrap">
-          <div class="box final dl-reveal">
-            <h2>{T.finalH}</h2>
+      <section class="dl-sec">
+        <div class="dl-wrap">
+          <div class="dl-inv final dl-reveal">
+            <h2 class="dl-h2">{T.finalH}</h2>
             <p>{T.finalP1} <b>{T.finalBtn}</b>{T.finalP2} <code>SETUP.md</code>.</p>
-            <div class="cta">
-              <a class="btn btn-paper" href={release} target="_blank" rel="noopener">{T.finalDl}<span class="sr">{nt}</span></a>
-              <a class="btn btn-ghost" href={repo} target="_blank" rel="noopener">{T.finalCode}<span class="sr">{nt}</span></a>
+            <div class="dl-actions">
+              <a class="dl-btn dl-btn-primary" href={release} target="_blank" rel="noopener">{T.finalDl}<span class="sr">{nt}</span></a>
+              <a class="dl-btn dl-btn-ghost" href={repo} target="_blank" rel="noopener">{T.finalCode}<span class="sr">{nt}</span></a>
             </div>
           </div>
         </div>
@@ -434,206 +422,78 @@ const T = pick(lang, {
 
     <ProductFooter lang={lang} current="dyskflow" />
   </div>
-  <script src="../scripts/reveal.js"></script>
 </Base>
 
 <style>
-  :global(body) { margin: 0; background: #f5efe6; }
-  .fl {
-    --cream: #f5efe6; --cream-2: #ece3d4; --ink: #1a1714; --muted: #5d554c; --red: #e8412c; --yellow: #ffd23f;
-    --pb-bg: var(--cream); --pb-fg: var(--ink); --pb-muted: var(--muted); --pb-line: var(--ink); --pb-hover: var(--cream-2);
-    --pb-btn-bg: var(--red); --pb-btn-fg: #fff; --pb-radius: 6px; --pb-font: "Bricolage Grotesque", sans-serif;
-    --pf-line: var(--ink); --pf-muted: var(--muted); --pf-fg: var(--ink); --pf-card: #fffaf2; --pf-hover: var(--red); --pf-radius: 8px;
-    background: var(--cream); color: var(--ink); font: 400 16.5px/1.6 "Bricolage Grotesque", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden;
-  }
-  .wrap { width: min(1160px, calc(100% - 32px)); margin: 0 auto; }
-  .sr, .fl :global(.sr) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.035em; line-height: 0.98; }
-  code { font: 500 0.88em "IBM Plex Mono", monospace; background: rgba(26, 23, 20, 0.08); padding: 1px 6px; border-radius: 4px; }
-  .box { border: 2.5px solid var(--ink); border-radius: 10px; background: #fffaf2; box-shadow: 6px 6px 0 var(--ink); }
-
-  .btn { display: inline-flex; align-items: center; height: 52px; padding: 0 22px; border: 2.5px solid var(--ink); border-radius: 8px; font-weight: 600; font-size: 16px; text-decoration: none; color: var(--ink); box-shadow: 4px 4px 0 var(--ink); transition: transform 0.12s, box-shadow 0.12s; }
-  .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
-  .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
-  .btn-red { background: var(--red); color: #fff; }
-  .btn-paper { background: #fffaf2; }
-  .btn-ghost { background: transparent; color: #fff; border-color: #fff; box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35); }
-
-  .hero { padding: 64px 0 72px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tags span { font: 500 13px "IBM Plex Mono", monospace; padding: 5px 10px; border: 2px solid var(--ink); border-radius: 999px; background: #fffaf2; }
-  h1 { margin-top: 26px; font-size: clamp(54px, 10vw, 140px); }
-  .mark { position: relative; color: var(--red); }
-  .hero-row { margin-top: 30px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
-  .lede { margin: 0; max-width: 620px; font-size: 20px; color: var(--muted); }
-  .cta { display: flex; flex-wrap: wrap; gap: 14px; }
-  .shots { position: relative; margin-top: 56px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 0; }
-  .shots figure { margin: 0; overflow: hidden; position: relative; }
-  .shots img { width: 100%; height: auto; display: block; }
-  .shots figcaption { position: absolute; left: 12px; top: 12px; font: 600 12px "IBM Plex Mono", monospace; padding: 4px 9px; background: var(--yellow); border: 2px solid var(--ink); border-radius: 5px; }
-  .s-site { transform: rotate(-1.5deg); z-index: 1; }
-  .s-dash { transform: rotate(1.8deg) translate(-40px, 50px); z-index: 2; }
-
-  .ticker { border-top: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); background: var(--yellow); overflow: hidden; padding: 14px 0; }
-  .ticker-in { display: flex; width: max-content; animation: tick 32s linear infinite; font-weight: 800; font-size: 22px; letter-spacing: -0.02em; white-space: nowrap; }
-  @keyframes tick { to { transform: translateX(-50%); } }
-
-  .sec { padding: 104px 0; }
-  h2 { font-size: clamp(38px, 5.6vw, 72px); }
-  .steps { list-style: none; margin: 52px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .step { padding: 28px; }
-  .big { display: block; font-size: 88px; line-height: 0.8; font-weight: 800; color: var(--red); -webkit-text-stroke: 2.5px var(--ink); }
-  .step h3 { margin-top: 22px; font-size: 28px; }
-  .step p { margin: 10px 0 0; color: var(--muted); }
-
-  .sec-ink { background: var(--ink); color: var(--cream); }
-  .sec-ink .body { color: #cfc6b8; }
-  .sec-ink code { background: rgba(245, 239, 230, 0.12); color: var(--cream); }
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .kick { margin: 0 0 16px; font: 600 13px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: 0.08em; color: var(--yellow); }
-  .kick.red { color: var(--red); }
-  .body { margin: 20px 0 0; font-size: 18px; color: var(--muted); }
-  .tree { margin: 0; padding: 28px; background: var(--cream); color: var(--ink); box-shadow: 8px 8px 0 var(--red); border-color: var(--cream); overflow-x: auto; font: 400 15px/1.8 "IBM Plex Mono", monospace; }
-  .tree code { all: unset; }
-  .tree b { color: var(--red); }
-  .tree i { font-style: normal; color: #8a7f72; }
-  .tree .r { font-weight: 600; }
-
-  .flow { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 10px; }
-  .flow li { display: flex; align-items: center; gap: 14px; font-size: 18px; font-weight: 600; padding: 12px 16px; border: 2px solid var(--ink); border-radius: 8px; background: #fffaf2; }
-  .flow span { font: 600 13px "IBM Plex Mono", monospace; color: #fff; background: var(--ink); padding: 3px 7px; border-radius: 4px; }
-  .keep { padding: 30px; background: var(--yellow); }
-  .keep-t { margin: 0; font-weight: 800; font-size: 26px; letter-spacing: -0.02em; }
-  .keep ul { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .keep li code { display: inline-block; font-size: 15px; padding: 7px 11px; background: #fffaf2; border: 2px solid var(--ink); border-radius: 6px; }
-  .keep-n { margin: 18px 0 0; font-size: 15.5px; }
-
-  .sec-cream { background: var(--cream-2); border-top: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); }
-  .feats { list-style: none; margin: 52px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-  .feat { padding: 22px; transition: transform 0.15s, box-shadow 0.15s, background 0.15s; }
-  .feat:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); background: #fff; }
-  .feat h3 { font-size: 21px; letter-spacing: -0.02em; }
-  .feat p { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
-
-
-  /* page builder */
-  .b-head { max-width: 760px; }
-  .builder { margin-top: 48px; overflow: hidden; background: #fffaf2; box-shadow: 10px 10px 0 var(--ink); font-size: 13px; }
-  .b-top { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-bottom: 2.5px solid var(--ink); background: var(--ink); color: var(--cream); font-weight: 600; }
-  .b-logo { color: var(--red); font-weight: 800; }
-  .b-page { color: #b9afa2; }
-  .b-lang { margin-left: auto; font: 500 12px "IBM Plex Mono", monospace; padding: 3px 8px; border: 1px solid #5d554c; border-radius: 5px; }
-  .b-lang b { color: var(--yellow); }
-  .b-dev { letter-spacing: 4px; color: #b9afa2; }
-  .b-draft { font-size: 12px; color: #9ee6a8; }
-  .b-pub { padding: 5px 14px; border-radius: 5px; background: var(--red); color: #fff; }
+  /* page builder, drawn as a wireframe of the real screen */
+  .builder { overflow: hidden; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--card); color: var(--ink); font-size: 13px; }
+  .b-top { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #141414; color: #f5f5f4; font-weight: 500; }
+  .b-logo { font-weight: 800; }
+  .b-page, .b-dev { color: #a8a8a3; }
+  .b-lang { margin-left: auto; font: 400 12px var(--mono); }
+  .b-dev { letter-spacing: 4px; }
+  .b-draft { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; }
+  .b-draft::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--dot); }
+  .b-pub { padding: 5px 14px; border-radius: 999px; background: #f5f5f4; color: #141414; }
   .b-body { display: grid; grid-template-columns: 200px 1fr 220px; min-height: 420px; }
-  .b-side, .b-props { padding: 14px; background: #f1e9db; }
-  .b-side { border-right: 2.5px solid var(--ink); }
-  .b-props { border-left: 2.5px solid var(--ink); }
-  .b-search { padding: 7px 10px; border: 2px solid var(--ink); border-radius: 6px; background: #fffaf2; color: var(--muted); }
-  .b-grp { margin: 14px 0 8px; font: 600 11px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-  .b-side { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-content: start; }
+  .b-side, .b-props { padding: 14px; background: var(--card-2); }
+  .b-side { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-content: start; border-right: 1px solid var(--line-2); }
+  .b-props { border-left: 1px solid var(--line-2); }
+  .b-search, .b-in { padding: 7px 10px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--card); }
+  .b-search { color: var(--muted); }
   .b-search, .b-grp { grid-column: span 2; }
-  .b-wg { display: grid; justify-items: center; gap: 4px; padding: 10px 4px; border: 2px solid var(--ink); border-radius: 6px; background: #fffaf2; font-size: 11.5px; font-weight: 600; }
-  .b-wg span { font-size: 16px; color: var(--red); }
-  .b-canvas { padding: 22px; display: grid; gap: 16px; align-content: start; background: repeating-linear-gradient(0deg, transparent 0 23px, rgba(26, 23, 20, 0.05) 23px 24px), #fffaf2; }
-  .b-sec { position: relative; display: grid; gap: 14px; padding: 18px; border: 2px dashed #c9bda9; border-radius: 8px; background: #fff; }
-  .b-label { position: absolute; left: -2px; top: -12px; font: 600 10.5px "IBM Plex Mono", monospace; padding: 2px 7px; border-radius: 4px; background: var(--ink); color: var(--cream); }
+  .b-grp, .b-props label { margin: 12px 0 4px; font: 500 11px var(--mono); color: var(--muted); }
+  .b-props label { display: block; }
+  .b-wg { display: grid; justify-items: center; gap: 4px; padding: 10px 4px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--card); font-size: 11.5px; }
+  .b-wg span { font-size: 16px; }
+  .b-canvas { display: grid; gap: 18px; align-content: start; padding: 24px 22px; background: var(--paper), var(--bg); }
+  .b-sec { position: relative; display: grid; gap: 14px; padding: 18px; border: 1px dashed var(--line-2); border-radius: 8px; background: var(--card); }
+  .b-label, .b-tag { position: absolute; top: -10px; padding: 1px 7px; border-radius: 4px; background: var(--ink); color: var(--bg); font: 500 10.5px/1.7 var(--mono); }
+  .b-label { left: 10px; } .b-tag { right: 8px; }
   .b-hero { grid-template-columns: 7fr 5fr; align-items: center; }
-  .b-col { position: relative; display: grid; gap: 7px; align-content: start; padding: 12px; border-radius: 6px; }
   .b-three { grid-template-columns: repeat(3, 1fr); }
-  .b-three .b-col { border: 1.5px solid #ece3d4; }
-  .b-col.sel { border: 2.5px solid var(--red); box-shadow: 4px 4px 0 var(--red); }
-  .b-tag { position: absolute; right: -2px; top: -12px; font: 600 10.5px "IBM Plex Mono", monospace; padding: 2px 7px; border-radius: 4px; background: var(--red); color: #fff; }
-  .ln { display: block; height: 7px; border-radius: 4px; background: #e2d8c7; }
+  .b-col { position: relative; display: grid; gap: 7px; align-content: start; padding: 12px; border-radius: 6px; }
+  .b-three .b-col { border: 1px solid var(--line); }
+  .b-three .sel { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .ln { display: block; height: 7px; border-radius: 2px; background: var(--line-2); }
   .ln.big { height: 16px; background: var(--ink); }
-  .ln.accent { background: var(--red); height: 6px; }
   .w40 { width: 40%; } .w60 { width: 60%; } .w70 { width: 70%; } .w80 { width: 80%; } .w90 { width: 90%; }
-  .dot { width: 26px; height: 26px; border-radius: 8px; background: var(--yellow); border: 2px solid var(--ink); }
-  .b-btn { justify-self: start; margin-top: 6px; padding: 6px 12px; border-radius: 5px; background: var(--red); color: #fff; font-weight: 700; font-size: 12px; }
-  .b-img { min-height: 130px; display: grid !important; place-items: center; background: repeating-linear-gradient(45deg, #ffe58a 0 10px, #ffd23f 10px 20px); border: 2px solid var(--ink); font-size: 28px; }
-  .b-drop { padding: 14px; text-align: center; border: 2px dashed var(--red); border-radius: 8px; color: var(--red); font-weight: 700; background: rgba(232, 65, 44, 0.05); }
-  .b-ptitle { margin: 0 0 10px; font-weight: 800; font-size: 15px; }
-  .b-tabs { display: flex; gap: 4px; margin-bottom: 12px; font-size: 11.5px; }
-  .b-tabs > * { flex: 1; text-align: center; padding: 5px 0; border-radius: 5px; border: 1.5px solid var(--ink); background: #fffaf2; }
-  .b-tabs b { background: var(--ink); color: var(--cream); }
-  .b-props label { display: block; margin: 10px 0 4px; font: 600 11px "IBM Plex Mono", monospace; color: var(--muted); }
-  .b-in { padding: 6px 9px; border: 2px solid var(--ink); border-radius: 5px; background: #fffaf2; font-weight: 600; }
-  .b-seg { display: flex; border: 2px solid var(--ink); border-radius: 5px; overflow: hidden; }
-  .b-seg > * { flex: 1; text-align: center; padding: 4px 0; background: #fffaf2; }
-  .b-seg b { background: var(--yellow); }
-  .b-points { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-  .b-points li { padding-top: 14px; border-top: 3px solid var(--ink); color: var(--muted); font-size: 15px; }
-  .b-points b { display: block; margin-bottom: 4px; color: var(--ink); font-size: 18px; letter-spacing: -0.02em; }
-  .wall { margin-top: 72px; display: grid; grid-template-columns: 260px 1fr; gap: 36px; align-items: center; }
-  .wall-n { font-weight: 600; font-size: 18px; line-height: 1.3; }
-  .wall-n span { display: block; font-size: 120px; line-height: 0.85; font-weight: 800; letter-spacing: -0.05em; color: var(--red); -webkit-text-stroke: 2.5px var(--ink); }
-  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .chips li { padding: 6px 12px; border: 2px solid var(--ink); border-radius: 999px; background: #fffaf2; font-weight: 600; font-size: 14px; }
-  .chips li:nth-child(5n + 2) { background: var(--yellow); }
-  .chips li:nth-child(7n + 4) { background: var(--red); color: #fff; }
-  .chips .more { border-style: dashed; background: transparent !important; color: var(--muted) !important; }
-  .starters { margin-top: 72px; }
-  .starters h3 { font-size: 32px; }
-  .starters p { margin: 8px 0 0; color: var(--muted); }
-  .starters ul { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  .st { padding: 10px 10px 14px; border: 2.5px solid var(--ink); border-radius: 10px; background: #fffaf2; font-weight: 700; box-shadow: 4px 4px 0 var(--ink); }
-  .st span { display: block; height: 92px; margin-bottom: 12px; border-radius: 6px; border: 2px solid var(--ink); }
-  .st-1 span { background: linear-gradient(var(--ink) 0 30%, #fffaf2 30% 34%, var(--red) 34% 46%, #fffaf2 46%); }
-  .st-2 span { background: linear-gradient(90deg, var(--yellow) 0 45%, #fffaf2 45%); }
-  .st-3 span { background: repeating-linear-gradient(90deg, #f3c9a8 0 30%, #fffaf2 30% 35%); }
-  .st-4 span { background: radial-gradient(circle at 50% 50%, var(--red) 0 20%, var(--ink) 21%); }
-  .design { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-  .design li { padding: 22px; }
-  .design h3 { font-size: 21px; letter-spacing: -0.02em; }
-  .design p { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
-  .feats { grid-template-columns: repeat(4, 1fr); }
+  .dot { width: 24px; height: 24px; border: 1px solid var(--ink); border-radius: 6px; }
+  .b-btn { justify-self: start; margin-top: 6px; padding: 6px 13px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 12px; }
+  .b-img { min-height: 130px; place-content: center; border: 1px solid var(--line-2); background: repeating-linear-gradient(45deg, transparent 0 9px, var(--line) 9px 10px); font-size: 26px; }
+  .b-drop { padding: 14px; text-align: center; border: 1px dashed var(--ink); border-radius: 8px; }
+  .b-ptitle { margin: 0 0 10px; font-weight: 700; font-size: 15px; }
+  .b-tabs, .b-seg { display: flex; border: 1px solid var(--line-2); border-radius: 6px; overflow: hidden; font-size: 11.5px; }
+  .b-tabs > *, .b-seg > * { flex: 1; padding: 5px 0; text-align: center; background: var(--card); }
+  .b-tabs b, .b-seg b { background: var(--ink); color: var(--bg); font-weight: 500; }
 
-  .final { padding: 56px; background: var(--red); color: #fff; text-align: center; box-shadow: 10px 10px 0 var(--ink); }
-  .final p { margin: 16px auto 0; max-width: 560px; font-size: 18.5px; }
-  .final code { background: rgba(255, 255, 255, 0.2); color: #fff; }
-  .final .cta { justify-content: center; margin-top: 28px; }
-
-  /* shared Privacy / FAQ / Support sections, pulled into the neo-brutalist look */
-  .fl :global(:is(.pv, .fq, .sp) h2) { font-weight: 800; letter-spacing: -0.035em; }
-  .fl :global(.pv) { border-top: 2.5px solid var(--ink); }
-  .fl :global(.pv-k) { font-family: "IBM Plex Mono", monospace; color: var(--red); }
-  .fl :global(:is(.pv-list li, .fq details, .sp-card)) { border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
-  .fl :global(.pv-dot) { border: 2px solid var(--ink); }
-  .fl :global(.pv-warn .pv-dot) { background: var(--yellow); color: var(--ink); }
-  .fl :global(.fq details[open]) { background: #fff; }
-  .fl :global(.sp-in) { border: 2.5px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); background: var(--yellow); }
-  .fl :global(.sp-card) { background: #fffaf2; }
-  .fl :global(.sp-why) { color: var(--ink); }
-  .fl :global(.sp-copy p) { color: var(--ink); }
-  .fl :global(.sp-btn) { border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
-  .fl :global(.sp-btn:hover) { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); filter: none; }
-
-  :global(.dl-motion) .dl-reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.5s ease, transform 0.5s cubic-bezier(.3,1.4,.5,1); }
-  :global(.dl-motion) .dl-reveal:global(.is-in) { opacity: 1; transform: none; }
+  .b-points, .design { margin-top: 20px; }
+  .wall { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: center; margin: 88px 0; }
+  .wall-n { color: var(--ink); font-size: 18px; font-weight: 600; line-height: 1.3; }
+  .wall-n span { display: block; margin-bottom: 8px; font-size: 140px; font-weight: 900; line-height: 0.8; letter-spacing: -0.06em; }
+  .more { border-style: dashed; }
+  .starters { margin: 0 0 56px; padding-top: 28px; border-top: 1px solid var(--line-2); }
+  .starters h3, .keep-t { color: var(--ink); font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+  .starters p { margin: 8px 0 18px; }
+  .keep { padding: 30px; }
+  .keep-t { margin: 0 0 18px; }
+  .keep-n { margin: 18px 0 0; font-size: 15px; }
+  .final { padding: 64px 32px; text-align: center; }
+  .final p { margin: 16px auto 0; max-width: 560px; }
+  .final .dl-actions { justify-content: center; }
+  .final .dl-btn-ghost { background: transparent; border-color: color-mix(in srgb, var(--bg) 45%, transparent); color: var(--bg); }
+  .final .dl-btn-ghost:hover { border-color: var(--bg); }
 
   @media (max-width: 960px) {
-    .hero-row, .split { grid-template-columns: 1fr; }
-    .steps { grid-template-columns: 1fr; }
-    .feats, .design, .starters ul, .b-points { grid-template-columns: 1fr 1fr; }
     .b-body { grid-template-columns: 1fr; }
-    .b-side, .b-props { display: none; }
-    .b-page, .b-dev, .b-draft { display: none; }
-    .wall { grid-template-columns: 1fr; gap: 18px; }
-    .shots { grid-template-columns: 1fr; }
-    .s-dash { transform: rotate(1.5deg) translate(20px, -30px); width: 85%; justify-self: end; }
+    .b-side, .b-props, .b-page, .b-dev, .b-draft { display: none; }
+    .wall { grid-template-columns: 1fr; gap: 24px; margin: 64px 0; }
   }
   @media (max-width: 560px) {
-    .sec { padding: 72px 0; }
-    .fl :global(.sp-in) { box-shadow: 6px 6px 0 var(--ink); }
-    .feats, .design, .b-points { grid-template-columns: 1fr; }
     .b-hero { grid-template-columns: 1fr; }
     .b-three { grid-template-columns: 1fr 1fr; }
     .b-three .b-col:last-child { display: none; }
-    .wall-n span { font-size: 88px; }
-    .final { padding: 34px 22px; }
-    .ticker-in { font-size: 17px; }
+    .wall-n span { font-size: 104px; }
+    .final { padding: 40px 20px; }
   }
-  @media (prefers-reduced-motion: reduce) { .ticker-in { animation: none; } }
 </style>

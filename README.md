@@ -25,15 +25,14 @@ These rules only run on Vercel, not in `npm run dev`.
 
 ## Layout
 
-- Views: `src/views/Home.astro` and one per product (`DyskFiles`, `DyskFocus`, `DyskFlow`, `DyskLink`), each with
-  its own scoped styles
-- Shared product parts: `ProductBar` (links, GitHub star, language, CTA), `ProductFooter`, `Privacy`, `Faq`
-  (with FAQPage data) and `Support` (Star on GitHub + Buy Me a Coffee). They take their colours from the page's
-  `--pb-*` / `--pf-*` variables
+- One design system for every page, products included: `src/styles/site.css` (monochrome "drafting paper", tokens for
+  light and dark, all shared classes start with `dl-`). Views in `src/views/` add only small scoped styles
+- Shared parts: `SiteNav` (links, language, theme toggle), `ProductBar` (the same bar with a product's own links),
+  `Hero`, `ProductFooter`, `Privacy`, `SiteFaq` (with FAQPage data), `ReportBug` and `Support`
 - Build-time GitHub data: `src/lib/releases.ts` (direct download of the newest release, pre-releases included) and
   `src/lib/github.ts` (star counts, shown only from 10 up)
 - Content for the company section: `src/data/content.ts`
-- Shell and SEO: `src/layouts/Base.astro`; logo `src/components/Logo.astro` (drawn from `public/favicon.svg`: navy #110f49, green #05bf80 to blue #0a8bdc)
+- Shell and SEO: `src/layouts/Site.astro`; logo `src/components/Logo.astro` (drawn from `public/favicon.svg`: navy #110f49, green #05bf80 to blue #0a8bdc)
 - Images: `public/images/apps/`, `public/images/products/<slug>/`, `public/images/cases/`, share card `public/og.jpg`
 
 Deploy: import the repo into Vercel (Astro is auto-detected) and add the `dysklab.fanny.dev` domain (a CNAME to
